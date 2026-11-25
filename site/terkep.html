@@ -151,7 +151,7 @@ footer{color:var(--text-muted);font-size:13px}
 
 <script>
 // A térkép tartalma. Ezt bővítjük, amikor új oldal, feladat, döntés vagy kérdés jön.
-const UPDATED = "2026.11.18.";
+const UPDATED = "2026.11.25.";
 
 const STATUS = [
   { t: "Sötét dizájn", d: "Átadva Lacinak a design-sotet-2026-09-24 branchen, 09.25-én bekerült a UAT-ágba. 10.07-től a UAT-on is él, a bejelentkezéssel és a kosár-drawerrel együtt. A 10.08-i átnézés javításait Laci beolvasztotta, azóta az új pénztáron dolgozik." },
@@ -183,12 +183,12 @@ const SINCE = [
 const BOARD_VERSION = "2026-11-18j";
 const COLUMNS = [
   { id: "backlog", title: "Backlog" },
-  { id: "sprint", title: "Heti sprint", sub: "11.18–11.27." },
+  { id: "sprint", title: "Heti sprint", sub: "11.18-tól a következő meetingig" },
   { id: "feedback", title: "Visszajelzés alatt" },
   { id: "done", title: "Kész" },
 ];
 const TASKS = [
-  // heti sprint (a következő meeting 11.27-én, pénteken 10-kor)
+  // heti sprint (a 11.27-i meeting elmaradt, a következő a jövő héten, időpont egyeztetés alatt)
   { id: "pd-golive", col: "done", title: "Termékoldal: a végleges elrendezés", who: "Ádám", detail: "A 11.18-i meetingen eldőlt: egy oldal, a leírás középen, a kiszállítás a Kosárba alatt, jobbra Miért nálunk. Rövid leírás, címkék, Specifikáció és Szállítás/Garancia lenyíló nélkül." },
   { id: "pd-valtozat", col: "sprint", title: "Termékoldal: változatválasztó a go-live utánra", who: "Ádám", detail: "A régi termékoldal kisképes választójából indulunk (Laci szerint az volt a jobb, nem a mostani szöveges sáv): a kapcsolt termékek kis képe, alatta a neve (kiszerelés, nyelv, szín), kattintásra a másik termék oldala nyílik. Most csak a dizájn készül el, Laci a go-live után, külön branchen fejleszti." },
   { id: "sablonok", col: "sprint", title: "A demó-sablonok feltöltése Lacinak", who: "Ádám", detail: "A végleges termékoldallal (11.18), az Ehhez még jól jön nélkül." },
@@ -373,6 +373,7 @@ const LINKS = [
 ];
 
 const DECISIONS = [
+  { date: "11.25", text: "A 11.27-i meeting elmarad, a következő a jövő héten lesz, az időpontot még egyeztetjük." },
   { date: "11.18", text: "A következő meeting 11.27-én, pénteken 10-kor lesz." },
   { date: "11.18", text: "Egy termékoldal lesz, nincs külön go-live változat. A részletes leírás a középső hasábban, a várható kiszállítás és átvétel a Kosárba teszem alatt, jobbra a Miért nálunk. Nincs rövid leírás, címkék, Specifikáció és Szállítás/Garancia lenyíló." },
   { date: "11.18", text: "Az Ehhez még jól jön rendszerenként beállítható, legfeljebb 4 szűrő-gomb (felirat, szűrő, kis kép). Go-live után jön, addig nem jelenik meg. Általános ajánló-karusszel nem lesz a termékoldalon." },
