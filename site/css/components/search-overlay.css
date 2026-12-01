@@ -173,6 +173,11 @@
   font-size: var(--font-size-sm);
   color: var(--color-text-card);
   line-height: 18px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
 
 .mg-search-panel__featured-price {
@@ -264,9 +269,13 @@
   font-size: var(--font-size-sm);
   color: var(--color-text);
   line-height: 20px;
-  white-space: nowrap;
+  /* hosszú terméknév (12.01.): legfeljebb két sor, utána … a végén */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .mg-search-panel__item-sub {

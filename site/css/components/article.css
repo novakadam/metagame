@@ -525,3 +525,12 @@
     margin-top: 24px;
   }
 }
+
+/* ══ SZÖVEGES OLDAL (ÁSZF, adatvédelem, garancia; 12.01.) ══════════
+   Oldalsáv nélkül, a szöveg egy kb. 70 karakteres hasábban, hogy a
+   hosszú jogi szöveg is olvasható maradjon. A szakaszok id-jére
+   közvetlenül lehet linkelni (pl. #garancia). */
+.mg-article--text .mg-article__body { max-width: 72ch; }
+.mg-article--text .mg-article__section { max-width: none; }
+.mg-article--text .mg-article__h3 { scroll-margin-top: 40px; }
+.mg-article--text code { color: var(--color-gold); font-size: 0.9em; }

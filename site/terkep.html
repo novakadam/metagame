@@ -151,7 +151,7 @@ footer{color:var(--text-muted);font-size:13px}
 
 <script>
 // A térkép tartalma. Ezt bővítjük, amikor új oldal, feladat, döntés vagy kérdés jön.
-const UPDATED = "2026.11.25.";
+const UPDATED = "2026.12.01.";
 
 const STATUS = [
   { t: "Sötét dizájn", d: "Átadva Lacinak a design-sotet-2026-09-24 branchen, 09.25-én bekerült a UAT-ágba. 10.07-től a UAT-on is él, a bejelentkezéssel és a kosár-drawerrel együtt. A 10.08-i átnézés javításait Laci beolvasztotta, azóta az új pénztáron dolgozik." },
@@ -166,6 +166,10 @@ const STATUS = [
 
 // Ami az előző meeting óta készült. Meeting után ürítjük és újrakezdjük.
 const SINCE = [
+  { date: "12.01", text: "Szöveges oldal minta (ÁSZF): keskeny, kb. 70 karakteres hasáb, balra tartalomjegyzék, a garanciára közvetlenül lehet linkelni (#garancia)." },
+  { date: "12.01", text: "Kereső: a hosszú terméknév két sorba törik, csak ami ezen is túllóg, az kap … jelet a végén. Mobilon és asztalon is." },
+  { date: "12.01", text: "Termékoldal mobilon: Kosárba, kiszállítás, Ehhez még jól jön, Adatok, Miért nálunk, utána a leírás." },
+  { date: "12.01", text: "Termékoldal: a nagyított kép bezáró gombja nagy, kerek arany gomb lett. Három hasábnál a kedvenc szív nem esik külön sorba, a Kosárba feljebb változatban az ár nem törik két sorba." },
   { date: "11.18", text: "404-es oldal: három dobókocka, mindegyiken négyes." },
   { date: "11.18", text: "Pénztár: a kosár-foglalás visszaszámlálója kikerült, a telefonszám alatt egy mondat, hogy mire használjuk." },
   { date: "11.18", text: "Termékoldal, Kosárba feljebb: az ár és a Kosárba egy sávban, a készlet egy sorban (kattintásra boltonként), kisebb tény-címkék, mobilon ragadós Kosárba-sáv." },
@@ -180,7 +184,7 @@ const SINCE = [
 ];
 
 // Kanban. Ha a kártyákon változtatsz, emeld a BOARD_VERSION-t, így a böngészőkben tárolt sorrend is frissül.
-const BOARD_VERSION = "2026-11-18j";
+const BOARD_VERSION = "2026-12-01a";
 const COLUMNS = [
   { id: "backlog", title: "Backlog" },
   { id: "sprint", title: "Heti sprint", sub: "11.18-tól a következő meetingig" },
@@ -211,7 +215,7 @@ const TASKS = [
   { id: "hirsav-hover", col: "done", title: "A hírsáv álljon meg, ha fölé visszük az egeret", who: "Ádám", detail: "A demóban eddig nem állt meg." },
   { id: "mobil-keret", col: "feedback", title: "Mobil keret: rés a kereső mellett, ugrás görgetéskor", who: "Andris", detail: "A kereső melletti sötét rés megszűnt. Az oldalvonalak most a teljes képernyő-magasságra szólnak, így elvileg nem ugranak, amikor a böngésző címsora összecsukódik. Androidon kérlek nézd meg." },
   { id: "termekoldal", col: "done", title: "Termékoldal-javaslat", who: "Ádám", detail: "Három példán (társas, TCG, kiegészítő). A 11.11-i meetingen az irány elfogadva: kiemelt jellemzők felül, ár és készlet, kiszállítás, termékelőnyök, balra az Adatok, alul a részletes leírás." },
-  { id: "termekoldal-mobil", col: "sprint", title: "Termékoldal mobilon", who: "Ádám", detail: "Mobilon a sorrend: Kosárba, várható kiszállítás, Ehhez még jól jön, Adatok, utána a részletes leírás. Az Adatok és a Miért nálunk ne a leírás alá kerüljön, mert leírás nem mindenhol van (11.18)." },
+  { id: "termekoldal-mobil", col: "done", title: "Termékoldal mobilon", who: "Ádám", detail: "Mobilon a sorrend: Kosárba, várható kiszállítás, Ehhez még jól jön, Adatok, utána a részletes leírás. Az Adatok és a Miért nálunk ne a leírás alá kerüljön, mert leírás nem mindenhol van (11.18). Kész (12.01): Kosárba, kiszállítás, Ehhez még jól jön, Adatok, Miért nálunk, leírás." },
   { id: "rendszerlogok", col: "sprint", title: "Rendszerlogók a menübe", who: "Ádám", detail: "A fő rendszerek logóiból egy-egy változat, ami a menü méretében is jól működik.", blocked: "Andris feltölti a logókat" },
   { id: "osszefoglalo", col: "done", title: "Összefoglaló a 11.03-i meetingről", who: "Ádám", detail: "Térkép-frissítés." },
   { id: "laci-footer", col: "feedback", title: "Lábléc a UAT-on", who: "Laci", detail: "A 10.30-i frissítés óta a main.js nem töltődik be, ezért az Információ panel nem nyílt. A javítás a design-javitasok-2026-10-21 branchen van." },
@@ -241,9 +245,9 @@ const TASKS = [
   { id: "laci-singles", col: "sprint", title: "Magic Singles tartalma a demóból", who: "Laci", detail: "A statikus tartalom átvétele, és a menüpont, ha a menü kész." },
   { id: "laci-riftbound", col: "sprint", title: "Riftbound és fordítási hiba", who: "Laci", detail: "Az azonosítók miatt rossz név és fordítás jelenik meg." },
   { id: "laci-garancia", col: "sprint", title: "Szöveges oldalak: horgony a garanciához", who: "Laci", detail: "Hogy a garanciára vonatkozó részre közvetlenül lehessen linkelni." },
-  { id: "kereso-hosszu-nev", col: "sprint", title: "Kereső: hosszú terméknév", who: "Ádám", detail: "A slug javítása után is levágódhat egy hosszú név, kell rá egy megoldás (két sor, vagy rövidítés a végén)." },
-  { id: "szoveges-hasab", col: "sprint", title: "Szöveges oldalak keskenyebb hasábban", who: "Ádám", detail: "ÁSZF, garancia és a többi hosszú szöveg könnyebben olvasható legyen." },
-  { id: "pd-apro", col: "sprint", title: "Termékoldal: zászló ikon, képnagyító bezárása", who: "Ádám", detail: "A képnagyító X-e látványosabban. A zászló az admin attribútum-ikonjából jön (Laci), nálam csak a kör alakú megjelenés." },
+  { id: "kereso-hosszu-nev", col: "done", title: "Kereső: hosszú terméknév", who: "Ádám", detail: "A slug javítása után is levágódhat egy hosszú név, kell rá egy megoldás. Kész (12.01): legfeljebb két sor, utána … a végén, a teljes név egérrel fölé állva látszik." },
+  { id: "szoveges-hasab", col: "done", title: "Szöveges oldalak keskenyebb hasábban", who: "Ádám", detail: "ÁSZF, garancia és a többi hosszú szöveg könnyebben olvasható legyen. Kész (12.01): minta a szoveges-oldal-sotet.html-en, kb. 70 karakteres hasáb, tartalomjegyzékkel, horgonyokkal." },
+  { id: "pd-apro", col: "done", title: "Termékoldal: zászló ikon, képnagyító bezárása", who: "Ádám", detail: "A képnagyító X-e látványosabban. A zászló az admin attribútum-ikonjából jön (Laci), nálam csak a kör alakú megjelenés. Kész (12.01): a zászló kerek, aranykeretes a kép sarkában, a bezárás nagy, kerek arany gomb." },
   { id: "pd-leiras-tipus", col: "backlog", title: "Kiemelt jellemzők a termékoldal tetején", who: "Laci, Andris", detail: "Eldőlt (11.18): mindenhol nyelv, téma, típus, és ha ki van töltve, játékosszám és játékidő. Csak rögzített attribútumokból, üres mezőnél nem jelenik meg semmi. A pontos listát Andris specifikálja." },
   { id: "angol", col: "backlog", title: "Az oldal angol fordítása", who: "Laci", detail: "", tag: "go-live után" },
   { id: "telefon-orszagkod", col: "sprint", title: "Pénztár: telefonszám országkóddal", who: "Ádám", detail: "A mező alatt mondat, hogy mire kell a szám (kint). Országkód: lenyíló vagy beírós mező + jellel, Andrisék döntik el; Andris inkább a beírósat." },
@@ -326,6 +330,7 @@ const LINKS = [
     ["Termékoldal: társas", "termek-tarsas-golive-e-sotet.html", null, "a végleges: leírás középen, jobbra Miért nálunk; az Ehhez még jól jön csak helyfoglaló, a go-live-on nem jelenik meg"],
     ["Termékoldal: TCG", "termek-tcg-golive-e-sotet.html", null, "előrendelés"],
     ["Termékoldal: kiegészítő", "termek-kiegeszito-golive-e-sotet.html", null],
+    ["Szöveges oldal (ÁSZF minta)", "szoveges-oldal-sotet.html", null, "keskeny hasáb, tartalomjegyzék, horgony a garanciához: #garancia"],
     ["Termékoldal, Kosárba feljebb: társas", "termek-tarsas-golive-f-sotet.html", null, "ár és Kosárba egy sávban, készlet egy sorban, mobilon ragadós Kosárba-sáv"],
     ["Termékoldal, Kosárba feljebb: TCG", "termek-tcg-golive-f-sotet.html", null, "előrendelés"],
     ["Termékoldal, Kosárba feljebb: kiegészítő", "termek-kiegeszito-golive-f-sotet.html", null],

@@ -47,6 +47,8 @@
   width: 40px;
   height: 40px;
 }
+/* A nagyított kép bezárása: ugyanaz a kerek arany gomb, nagyobban (12.01.) */
+.mg-pd2__zoom-close { width: 48px; height: 48px; background: rgba(0, 0, 0, 0.55); }
 
 /* Adatok + Címkék: keretes blokk, halkabb mint a középső panel */
 .mg-pd2__block {
@@ -316,6 +318,11 @@
    a Kosárba közvetlenül az ár és a készlet alatt ── */
 @media (min-width: 1025px) {
   .mg-pd2--golive .mg-product__info-content > .mg-product__cart-row { margin-top: -4px; }
+  /* három hasábnál (kb. 1400–1500 px) a szív ne essen külön sorba (12.01.) */
+  .mg-pd2--golive .mg-product__cart-row { flex-wrap: nowrap; }
+  .mg-pd2--golive .mg-product__qty { flex: 0 0 96px; }
+  .mg-pd2--golive .mg-product__add-to-cart { min-width: 0; padding-left: 12px; padding-right: 12px; }
+  .mg-pd2--golive .mg-product__wishlist-btn { flex: 0 0 auto; }
 }
 
 /* A: ajánló-karusszel a jobb oszlopban, Megnézem gombbal */
@@ -356,6 +363,11 @@
 .mg-pd2--golive-e .mg-pd2__side .mg-pd2__upsell + h3 { margin-top: 8px; }
 @media (max-width: 1024px) {
   .mg-pd2--golive-e .mg-product__info .mg-pd2__upsell { order: 9; margin: 16px; }
+  /* mobil sorrend (11.18): Kosárba, kiszállítás, Ehhez még jól jön, Adatok, Miért nálunk, leírás */
+  .mg-pd2--golive-e .mg-pd2__block    { order: 10; }
+  .mg-pd2--golive-e .mg-pd2__benefits { order: 11; }
+  /* E: a Kosárba gomb töltse ki a sort */
+  .mg-pd2--golive-e .mg-product__add-to-cart { flex: 1 1 auto; }
 }
 
 /* ── GO-LIVE F (11.18): a Kosárba feljebb ─────────────────────────
@@ -374,6 +386,7 @@
 .mg-pd2--golive-f .mg-pd2__buy .mg-product__price-row {
   grid-area: price; flex-wrap: wrap; justify-content: flex-start; column-gap: 6px; row-gap: 0;
 }
+.mg-pd2--golive-f .mg-pd2__buy .mg-product__price { white-space: nowrap; }
 .mg-pd2--golive-f .mg-pd2__buy .mg-product__qty { grid-area: qty; }
 .mg-pd2--golive-f .mg-pd2__buy .mg-product__wishlist-btn { grid-area: fav; }
 .mg-pd2--golive-f .mg-pd2__buy .mg-product__add-to-cart { grid-area: btn; width: 100%; }

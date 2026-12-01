@@ -8,7 +8,7 @@ var mgSearchProducts = [
   { id: '4',  name: 'Magic Foundations Collector Display',          sub: 'Collector Boosters – 12 pack', category: 'Gyűjtögetős kártyajátékok', price: 48990,  stock: 8,  img: '../assets/images/content - placeholder/product/magic-play-display.png' },
   { id: '5',  name: 'Pokémon Twilight Masquerade ETB',             sub: 'Elite Trainer Box',            category: 'Gyűjtögetős kártyajátékok', price: 14990,  stock: 12, img: '../assets/images/content - placeholder/product/riftbound-leag-booster-transparent.png' },
   { id: '6',  name: 'Pokémon Booster Bundle',                      sub: '6 booster pack',               category: 'Gyűjtögetős kártyajátékok', price: 7990,   stock: 20, img: '../assets/images/content - placeholder/product/riftbound-deck-transparent.png' },
-  { id: '7',  name: 'Yu-Gi-Oh! 25th Anniversary Rarity Collection', sub: 'Booster Box',                category: 'Gyűjtögetős kártyajátékok', price: 32500,  stock: 4,  img: '../assets/images/content - placeholder/product/magic-play-display-transparent.png' },
+  { id: '7',  name: 'Yu-Gi-Oh! 25th Anniversary Rarity Collection II Booster Box, angol nyelvű, 24 csomag', sub: 'Booster Box',                category: 'Gyűjtögetős kártyajátékok', price: 32500,  stock: 4,  img: '../assets/images/content - placeholder/product/magic-play-display-transparent.png' },
   { id: '8',  name: 'Ultra Pro Eclipse Sleeves',                   sub: '100 db – Jet Black',           category: 'Kiegészítők',               price: 2400,   stock: 50, img: '../assets/images/content - placeholder/product/riftbound-deck-transparent.png' },
   { id: '9',  name: 'Ultra Pro Deck Box – Satin Tower',            sub: '100+ kártya kapacitás',        category: 'Kiegészítők',               price: 4800,   stock: 15, img: '../assets/images/content - placeholder/product/magic-play-display.png' },
   { id: '10', name: 'Dragon Shield Sleeves – Matte',               sub: '100 db – Crimson',             category: 'Kiegészítők',               price: 3200,   stock: 30, img: '../assets/images/content - placeholder/product/riftbound-leag-booster-transparent.png' },
@@ -72,7 +72,7 @@ function mgRenderResults(items, query) {
       html += '<a href="product-sotet.html" class="mg-search-panel__item">' +
         '<div class="mg-search-panel__item-img"><img src="' + p.img + '" alt="' + p.name + '"></div>' +
         '<div class="mg-search-panel__item-info">' +
-          '<span class="mg-search-panel__item-name">' + mgHighlight(p.name, query) + '</span>' +
+          '<span class="mg-search-panel__item-name" title="' + p.name + '">' + mgHighlight(p.name, query) + '</span>' +
           '<span class="mg-search-panel__item-sub">' + mgHighlight(p.sub, query) + '</span>' +
         '</div>' +
         stockHtml +
@@ -288,7 +288,7 @@ function mgInitMobileSearch() {
         html += '<a class="mg-mobile-search-overlay__item" href="product-sotet.html">';
         html += '<div class="mg-mobile-search-overlay__item-img"><img src="' + p.img + '" alt="' + p.name + '"></div>';
         html += '<div class="mg-mobile-search-overlay__item-info">';
-        html += '<span class="mg-mobile-search-overlay__item-name">' + mgHighlight(p.name, query) + '</span>';
+        html += '<span class="mg-mobile-search-overlay__item-name" title="' + p.name + '">' + mgHighlight(p.name, query) + '</span>';
         html += '<span class="mg-mobile-search-overlay__item-sub">' + p.sub + '</span>';
         html += '</div>';
         html += '<span class="mg-mobile-search-overlay__item-price">' + mgFormatSearchPrice(p.price) + '</span>';

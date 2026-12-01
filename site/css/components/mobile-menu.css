@@ -572,13 +572,17 @@ body.mg-mobile-menu-open {
 }
 
 .mg-mobile-search-overlay__item-name {
-  display: block;
   font-size: 14px;
   font-weight: 500;
   color: var(--color-text);
-  white-space: nowrap;
+  /* hosszú terméknév (12.01.): legfeljebb két sor, utána … a végén */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
 }
 
 .mg-mobile-search-overlay__item-name mark {
