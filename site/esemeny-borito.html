@@ -19,9 +19,9 @@
 body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.55 var(--body);
   background-image:radial-gradient(ellipse 70% 40% at 50% -8%,#6b0a3f 0%,transparent 70%)}
 .wrap{max-width:1180px;margin:0 auto;padding:44px 20px 72px;display:grid;gap:60px}
-header{display:grid;gap:10px;max-width:74ch}
+header{display:grid;gap:10px}
 .eyebrow,.sec-h span{font:700 12px/1 var(--sc);letter-spacing:.18em;color:var(--gold-ring);text-transform:uppercase}
-h1{margin:0;font:700 clamp(30px,5vw,44px)/1.1 var(--display);text-wrap:balance}
+h1{margin:0;font:700 clamp(38px,6.5vw,64px)/1.05 var(--display);text-wrap:balance}
 h2{margin:0;font:700 clamp(22px,3vw,28px)/1.15 var(--display);text-wrap:balance}
 h3{margin:0;font:700 19px/1.25 var(--display)}
 p{margin:0}
@@ -132,9 +132,7 @@ canvas{display:none}
 <main class="wrap">
 
 <header>
-  <span class="eyebrow">Eseménynaptár · borítók</span>
-  <h1>Egy fotó, egy szín, egy logó</h1>
-  <p>Most minden játéknál más stílusú kép van: régi bannerek felirattal, logók, képernyőképek. Ezt úgy hoznám egységbe, hogy a borító mindig ugyanabból a három rétegből álljon. Alul egy fotó, amit szürkére húzunk, rá jön a Metagame sötét bordója és középen a játék színének fénye, legfelül pedig a logó. A fotó lehet bármilyen, a végeredmény mindig Metagame-es lesz.</p>
+  <h1>Eseménynaptár borítók</h1>
 </header>
 
 <section>
@@ -264,7 +262,7 @@ const PHOTOS = [
 ];
 // Szín: az élő oldal eseményeiből (2026.12.17.), db = események száma szept.–márc.
 const GAMES = [
-  {n:'Magic', c:'#FF0000', db:378, logo:'brands/wiki/magic.svg'},
+  {n:'Magic', c:'#FF0000', db:378, logo:'brands/wiki/magic.png'},
   {n:'Wargame', sub:'Asztalfoglalás', c:'#FAB005', db:123},
   {n:'Yu-Gi-Oh!', c:'#9A2EFE', db:86, logo:'brands/wiki/yugioh.png'},
   {n:'One Piece', c:'#1F3F54', db:82, logo:'brands/wiki/onepiece.webp', lw:true},
