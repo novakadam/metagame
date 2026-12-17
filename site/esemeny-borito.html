@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metagame – egységes esemény-borítók</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display+SC:wght@700&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#40022C; --sidebar:#2A0020; --card:#341521; --muted:#5A0E3A; --deep:#140610;
+  --text:#F4F0DD; --text-muted:#D8CBAF; --gold:#B38A24; --gold-ring:#DAA415; --border:#8A4515;
+  --display:'Playfair Display',Georgia,serif; --sc:'Playfair Display SC','Playfair Display',Georgia,serif;
+  --body:'Manrope',system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.55 var(--body);
+  background-image:radial-gradient(ellipse 70% 40% at 50% -8%,#6b0a3f 0%,transparent 70%)}
+.wrap{max-width:1180px;margin:0 auto;padding:44px 20px 72px;display:grid;gap:60px}
+header{display:grid;gap:10px;max-width:74ch}
+.eyebrow,.sec-h span{font:700 12px/1 var(--sc);letter-spacing:.18em;color:var(--gold-ring);text-transform:uppercase}
+h1{margin:0;font:700 clamp(30px,5vw,44px)/1.1 var(--display);text-wrap:balance}
+h2{margin:0;font:700 clamp(22px,3vw,28px)/1.15 var(--display);text-wrap:balance}
+h3{margin:0;font:700 19px/1.25 var(--display)}
+p{margin:0}
+header p,.sec-h p{color:var(--text-muted);max-width:72ch}
+section{display:grid;gap:22px}
+.sec-h{display:grid;gap:8px}
+code{font:500 13px/1.4 ui-monospace,Menlo,monospace;color:var(--gold-ring)}
+
+/* ── A borító: három réteg ─────────────────────────────────────────
+   1. fotó, szürkére húzva
+   2. a játék színe: ráfestve a fotóra + színátmenet alulról
+   3. logó (fehérre állítva) vagy a játék neve
+   A --c a játék színe, egy sávba igazítva (JS-ben, lásd normalize()). */
+.cv{--c:#B38A24;--tint:.8;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;
+  background:#140610;isolation:isolate;container-type:inline-size;display:grid}
+.cv__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+  filter:grayscale(1) contrast(1.12) brightness(.82)}
+.cv__tint{position:absolute;inset:0;z-index:1;background:var(--c);mix-blend-mode:color;opacity:var(--tint)}
+.cv__fade{position:absolute;inset:0;z-index:2;
+  background:
+    linear-gradient(to top, color-mix(in oklab,var(--c) 78%,#140610) 0%, color-mix(in oklab,var(--c) 35%,transparent) 38%, transparent 70%),
+    linear-gradient(to top, rgba(20,6,16,.55) 0%, transparent 45%)}
+.cv__mark{position:relative;z-index:3;align-self:center;justify-self:center;display:grid;place-items:center;
+  width:100%;padding:0 10%}
+.cv__logo{max-width:44cqw;max-height:24cqw;width:auto;height:auto;object-fit:contain;
+  filter:brightness(0) invert(1) drop-shadow(0 .6cqw 2cqw rgba(0,0,0,.55))}
+.cv--logo-color .cv__logo{filter:drop-shadow(0 .6cqw 2cqw rgba(0,0,0,.55))}
+.cv__name{font:700 7.2cqw/1 var(--sc);letter-spacing:.04em;color:#fff;text-align:center;
+  text-shadow:0 .5cqw 2.2cqw rgba(0,0,0,.55);text-wrap:balance}
+.cv--corner .cv__mark{align-self:end;justify-self:start;place-items:start;padding:0 0 6cqw 6cqw;width:auto}
+.cv--corner .cv__logo{max-width:30cqw;max-height:13cqw}
+.cv--corner .cv__name{font-size:5.4cqw;text-align:left}
+
+/* ── Recept: fotó + szín + logó = borító ───────────────────────── */
+.recipe{display:grid;grid-template-columns:repeat(7,auto);align-items:center;gap:14px;justify-content:start}
+.recipe figure{margin:0;display:grid;gap:8px;width:clamp(150px,19vw,210px)}
+.recipe figcaption{font:600 13px/1.35 var(--body);color:var(--text-muted)}
+.recipe figcaption b{display:block;color:var(--text);font-weight:700}
+.recipe .op{font:700 28px/1 var(--display);color:var(--gold-ring)}
+.cv--step-photo .cv__tint,.cv--step-photo .cv__fade,.cv--step-photo .cv__mark{display:none}
+.cv--step-color{background:#140610}
+.cv--step-color .cv__bg,.cv--step-color .cv__mark{display:none}
+.cv--step-color .cv__tint{mix-blend-mode:normal;opacity:.35}
+.cv--step-logo{background:repeating-conic-gradient(#2a1020 0 25%,#1e0a16 0 50%) 0 0/16px 16px}
+.cv--step-logo .cv__bg,.cv--step-logo .cv__tint,.cv--step-logo .cv__fade{display:none}
+@media (max-width:900px){.recipe{grid-template-columns:1fr 1fr;justify-content:stretch}.recipe .op{display:none}.recipe figure{width:auto}}
+
+/* ── Kipróbálás ────────────────────────────────────────────────── */
+.play{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start;
+  background:var(--sidebar);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);padding:24px}
+.ctrl{display:grid;gap:18px}
+.field{display:grid;gap:7px}
+.field > label,.field > .lbl{font:700 11px/1 var(--sc);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ring)}
+select,input[type=color]{font:500 15px/1.2 var(--body);color:var(--text);background:var(--deep);
+  border:1px solid var(--border);padding:9px 10px;border-radius:0;width:100%}
+input[type=color]{height:42px;padding:3px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:600 13px/1 var(--body);color:var(--text);background:transparent;border:1px solid var(--border);
+  padding:8px 11px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.btn{font:700 12px/1 var(--sc);letter-spacing:.14em;text-transform:uppercase;padding:13px 16px;cursor:pointer;
+  background:var(--gold);color:var(--deep);border:1px solid var(--gold)}
+.btn--ghost{background:transparent;color:var(--gold-ring)}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.thumbs button{padding:0;border:2px solid transparent;cursor:pointer;aspect-ratio:16/10;background:#000 center/cover}
+.thumbs button[aria-pressed=true]{border-color:var(--gold-ring)}
+.upload{display:block;text-align:center}
+.upload input{display:none}
+.hint{font-size:13px;color:var(--text-muted)}
+.sw{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--text-muted)}
+.sw i{width:14px;height:14px;border-radius:2px;display:inline-block;border:1px solid rgba(255,255,255,.2)}
+.stage{display:grid;gap:14px}
+.stage .cv{border-radius:6px}
+.stage-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+@media (max-width:860px){.play{grid-template-columns:1fr}}
+
+/* ── Rács: minden játék ────────────────────────────────────────── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px 16px}
+.tile{margin:0;display:grid;gap:8px}
+.tile figcaption{display:grid;gap:5px}
+.tile .t{font:700 14px/1.25 var(--body)}
+.tile .s{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.flag{font:700 10px/1 var(--sc);letter-spacing:.14em;text-transform:uppercase;color:var(--deep);background:var(--gold-ring);padding:4px 6px}
+
+/* ── Két út ────────────────────────────────────────────────────── */
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.way{display:grid;gap:12px;align-content:start;background:var(--card);border:1px solid color-mix(in srgb,var(--border) 70%,transparent);padding:22px}
+.way .eyebrow{font-size:11px}
+.way p{color:var(--text-muted);font-size:14.5px}
+.way p strong{color:var(--text)}
+@media (max-width:820px){.ways{grid-template-columns:1fr}}
+.note{border-left:2px solid var(--gold);padding:4px 0 4px 14px;color:var(--text-muted);max-width:78ch}
+.note strong{color:var(--text)}
+pre{margin:0;background:var(--deep);border:1px solid var(--muted);padding:16px;overflow:auto;
+  font:500 12.5px/1.55 ui-monospace,Menlo,monospace;color:var(--text-muted)}
+footer{color:var(--text-muted);font-size:13px;border-top:1px solid var(--muted);padding-top:20px}
+canvas{display:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+  <span class="eyebrow">Eseménynaptár · borítók</span>
+  <h1>Egy fotó, egy szín, egy logó</h1>
+  <p>Most minden játéknál más stílusú kép van: régi bannerek felirattal, logók, képernyőképek. Ezt úgy hoznám egységbe, hogy a borító mindig ugyanabból a három rétegből álljon. Alul egy fotó, amit szürkére húzunk, rá jön a játék színe és egy színátmenet, legfelül pedig a logó. A fotó lehet bármilyen, a végeredmény mindig Metagame-es lesz.</p>
+</header>
+
+<section>
+  <div class="sec-h">
+    <span>A recept</span>
+    <h2>Három réteg, mindig ugyanúgy</h2>
+    <p>A színt abból a mezőből veszi, ami most is ott van a játékoknál az adminban. A túl sötét vagy túl rikító színeket egy sávba igazítja, így a Blood Bowl barnája és a Cyberpunk rózsaszínje is ugyanolyan erős lesz.</p>
+  </div>
+  <div class="recipe" id="recipe"></div>
+</section>
+
+<section>
+  <div class="sec-h">
+    <span>Kipróbálás</span>
+    <h2>Tölts fel egy fotót</h2>
+    <p>A fotó csak ebben a böngészőben marad, sehova nem töltődik fel. A letöltés gomb ugyanezt a borítót menti le JPG-ben, így működne a képszerkesztő is.</p>
+  </div>
+  <div class="play">
+    <div class="ctrl">
+      <div class="field">
+        <label for="game">Játék</label>
+        <select id="game"></select>
+        <span class="hint" id="gameHint"></span>
+      </div>
+      <div class="field">
+        <span class="lbl">Fotó</span>
+        <div class="thumbs" id="thumbs"></div>
+        <label class="btn btn--ghost upload">Saját fotó feltöltése<input type="file" id="file" accept="image/*"></label>
+      </div>
+      <div class="field">
+        <label for="tint">A szín ereje a fotón</label>
+        <input type="range" id="tint" min="0" max="100" value="80">
+      </div>
+      <div class="field">
+        <span class="lbl">Logó helye</span>
+        <div class="row" id="pos">
+          <button class="chip" data-v="center" aria-pressed="true">Középen</button>
+          <button class="chip" data-v="corner" aria-pressed="false">Bal alul</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="lbl">Logó színe</span>
+        <div class="row" id="lc">
+          <button class="chip" data-v="white" aria-pressed="true">Fehér</button>
+          <button class="chip" data-v="color" aria-pressed="false">Eredeti</button>
+        </div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="cv" id="big"></div>
+      <div class="stage-foot">
+        <span class="hint" id="bigInfo"></span>
+        <button class="btn" id="dl">Letöltés JPG-ben (1600×900)</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-h">
+    <span>Mind egyben</span>
+    <h2>Az összes mostani játék, ugyanazzal a fotóval</h2>
+    <p>A színek az élő oldal eseményeiből jönnek (2026 szeptembertől márciusig, 154 esemény). Ahol a két színkocka eltér, ott az igazítás finomított rajta. Logóból most csak hármat tettem be, a többinél a játék neve áll. A Yu-Gi-Oh és a Pokémon logója az eredeti színében maradt, mert a mostani fájlból nem lehet tisztán fehéret csinálni. Ha fent másik fotót választasz, itt is az jelenik meg.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section>
+  <div class="sec-h">
+    <span>Ki csinálja</span>
+    <h2>Két út, ugyanazzal a recepttel</h2>
+  </div>
+  <div class="ways">
+    <article class="way">
+      <span class="eyebrow">Most, fejlesztés nélkül</span>
+      <h3>A képszerkesztő legyártja a JPG-t</h3>
+      <p>A képszerkesztőben kiválasztod a játékot, behúzod a fotót, és kijön a kész borító. Ezt ugyanoda kell feltölteni az adminban, ahová most a játék képe megy, tehát az oldalon nem kell hozzányúlni semmihez. Ugyanez a kép mehet Facebookra és a hírlevélbe is.</p>
+      <p><strong>Hátránya:</strong> ha egy játék színe vagy logója változik, újra kell generálni a képet.</p>
+    </article>
+    <article class="way">
+      <span class="eyebrow">Később, az oldalon</span>
+      <h3>Az oldal rakja össze élőben</h3>
+      <p>Az adminban a játékhoz csak a fotót kell feltölteni, a színt és a logót az oldal teszi rá CSS-ben, mint ezen a lapon. Így egy új játéknál elég a fotó, és ha valaki átírja a színt, minden borító azonnal követi. Az eseménynél ugyanígy lehetne saját fotó, ilyenkor a játék receptje kerülne rá.</p>
+      <p><strong>Hátránya:</strong> Laci oldalán kell hozzá egy kis fejlesztés, az élesítés után.</p>
+    </article>
+  </div>
+  <p class="note"><strong>Javaslatom:</strong> az élesítésre a képszerkesztős út, mert ahhoz nem kell fejlesztés, csak a 22 borítót kell egyszer legyártani és feltölteni. Februártól, amikor indul a backlog, át lehet állni arra, hogy az oldal rakja össze, a recept ugyanaz marad.</p>
+</section>
+
+<section>
+  <div class="sec-h">
+    <span>Mi kell hozzá</span>
+    <h2>Tőletek</h2>
+  </div>
+  <p class="note">Játékonként egy fotó, vagy ha nincs, akkor egy-két közös fotó a klubról, amit több játék is használhat. A logók fehér vagy átlátszó hátterű változata (SVG vagy nagy PNG), mert a mostani feltöltöttek kicsik és sok rajtuk a felirat. A színeket egyszer érdemes átnézni: a Warhammer 40k-nál most fekete van megadva (<code>#000001</code>), a Weiss Schwarznál egy számjegy hiányzik (<code>84865</code>), és 8 eseménynek nincs színe.</p>
+  <details>
+    <summary class="hint" style="cursor:pointer">A recept CSS-ben (Lacinak)</summary>
+    <pre>.mg-event-cover        { --c: /* a játék színe, igazítva */; position:relative; aspect-ratio:16/9; overflow:hidden; isolation:isolate; }
+.mg-event-cover__bg    { position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+                         filter:grayscale(1) contrast(1.12) brightness(.82); }
+.mg-event-cover__tint  { position:absolute; inset:0; background:var(--c); mix-blend-mode:color; opacity:.8; }
+.mg-event-cover__fade  { position:absolute; inset:0;
+                         background:linear-gradient(to top, color-mix(in oklab,var(--c) 78%,#140610) 0%,
+                                    color-mix(in oklab,var(--c) 35%,transparent) 38%, transparent 70%); }
+.mg-event-cover__logo  { position:relative; filter:brightness(0) invert(1); }
+
+/* a szín igazítása CSS-ben is megy, modern böngészőben: */
+--c: oklch(from var(--szin) clamp(.5, l, .64) clamp(.11, c, .19) h);</pre>
+  </details>
+</section>
+
+<footer>Metagame · javaslat, a fotók helykitöltők · 2026.12.17.</footer>
+</main>
+<canvas id="cvs" width="1600" height="900"></canvas>
+
+<script>
+const B = '../assets/';
+const PHOTOS = [
+  B + 'images/about/klub.png',
+  B + 'images/content%20-%20placeholder/events/DSC00180-3c36.webp',
+  B + 'images/content%20-%20placeholder/events/hq720.jpg',
+  B + 'images/content%20-%20placeholder/events/bangkok-thailand-may-man-playing-magic-gathering-card-game-man-playing-magic-gathering-card-game-217638876.webp'
+];
+// Szín: az élő oldal eseményeiből (2026.12.17.), db = események száma szept.–márc.
+const GAMES = [
+  {n:'Magic', c:'#FF0000', db:378, logo:'brands/magic.png'},
+  {n:'Wargame asztalfoglalás', c:'#FAB005', db:123},
+  {n:'Yu-Gi-Oh!', c:'#9A2EFE', db:86, logo:'brands/yugioh.png', keep:true},
+  {n:'One Piece', c:'#1F3F54', db:82},
+  {n:'Flesh and Blood', c:'#311136', db:74},
+  {n:'Pokémon', c:'#0CB038', db:71, logo:'brands/pokemon.png', keep:true},
+  {n:'Riftbound', c:'#2B22AB', db:56},
+  {n:'Dragon Ball', c:'#0489B1', db:50},
+  {n:'Weiss Schwarz', c:'#084865', db:45, warn:'84865, egy számjegy hiányzik'},
+  {n:'Star Wars Unlimited', c:'#2AD2D5', db:44},
+  {n:'Gundam', c:'#473627', db:38},
+  {n:'Digimon', c:'#8E8E71', db:34},
+  {n:'Cyberpunk', c:'#F70FD0', db:34},
+  {n:'hololive', c:'#12E3E3', db:28},
+  {n:'Warhammer 40k', c:'#000001', db:25, warn:'fekete (#000001)'},
+  {n:'Grand Archive', c:'#8A8C2D', db:24},
+  {n:'Kill Team', c:'#8A7E1A', db:20},
+  {n:'Malifaux', c:'#B5A621', db:20},
+  {n:'Starcraft', c:'#B71CD6', db:13},
+  {n:'Sorcery', c:'#4A4D1F', db:12},
+  {n:'Blood Bowl', c:'#2E0C0C', db:7},
+  {n:'Age of Sigmar', c:'#302B10', db:5},
+];
+const FALLBACK = '#B38A24'; // ha nincs vagy szürke a szín: Metagame arany
+
+/* ── Színigazítás OKLCH-ban: világosság .50–.64, telítettség .11–.19 ── */
+const lin = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+const gam = v => { v = v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055; return Math.round(Math.min(1, Math.max(0, v)) * 255); };
+function toOklch(hex){
+  const n = parseInt(hex.slice(1), 16), r = lin(n >> 16), g = lin(n >> 8 & 255), b = lin(n & 255);
+  const l = Math.cbrt(.4122214708*r + .5363325363*g + .0514459929*b),
+        m = Math.cbrt(.2119034982*r + .6806995451*g + .1073969566*b),
+        s = Math.cbrt(.0883024619*r + .2817188376*g + .6299787005*b);
+  const L = .2104542553*l + .7936177850*m - .0040720468*s,
+        A = 1.9779984951*l - 2.4285922050*m + .4505937099*s,
+        Bb = .0259040371*l + .7827717662*m - .8086757660*s;
+  return {L, C: Math.hypot(A, Bb), h: Math.atan2(Bb, A)};
+}
+function fromOklch({L, C, h}){
+  const A = C * Math.cos(h), Bb = C * Math.sin(h);
+  const l = (L + .3963377774*A + .2158037573*Bb) ** 3,
+        m = (L - .1055613458*A - .0638541728*Bb) ** 3,
+        s = (L - .0894841775*A - 1.2914855480*Bb) ** 3;
+  const r = 4.0767416621*l - 3.3077115913*m + .2309699292*s,
+        g = -1.2684380046*l + 2.6097574011*m - .3413193965*s,
+        b = -.0041960863*l - .7034186147*m + 1.7076147010*s;
+  return '#' + [r, g, b].map(v => gam(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+function normalize(hex){
+  if (!/^#[0-9a-f]{6}$/i.test(hex || '')) return FALLBACK;
+  const o = toOklch(hex);
+  if (o.C < .03) return FALLBACK; // fekete / szürke: nincs mit kiemelni
+  return fromOklch({L: clamp(o.L, .50, .64), C: clamp(o.C, .11, .19), h: o.h});
+}
+
+/* ── Állapot ── */
+const st = {game: 0, photo: PHOTOS[0], tint: .8, pos: 'center', lc: 'white'};
+
+function coverHTML(g, opts = {}){
+  const c = normalize(g.c);
+  const mark = g.logo ? `<img class="cv__logo" src="${B + g.logo}" alt="${g.n}">` : `<div class="cv__name">${g.n}</div>`;
+  const cls = ['cv', opts.step ? 'cv--step-' + opts.step : '', st.pos === 'corner' ? 'cv--corner' : '', (st.lc === 'color' || g.keep) ? 'cv--logo-color' : ''].join(' ');
+  return `<div class="${cls}" style="--c:${c};--tint:${st.tint}">
+    <img class="cv__bg" src="${opts.photo || st.photo}" alt="">
+    <div class="cv__tint"></div><div class="cv__fade"></div>
+    <div class="cv__mark">${mark}</div></div>`;
+}
+const sw = (hex, label) => `<span class="sw"><i style="background:${hex}"></i>${label || hex}</span>`;
+
+function renderRecipe(){
+  const g = GAMES[st.game];
+  const steps = [['photo','1. Fotó','szürkére húzva'],['color','2. Szín','a játék színéből, igazítva'],['logo','3. Logó','fehérre állítva'],[null,'Borító','egymásra téve']];
+  document.getElementById('recipe').innerHTML = steps.map(([s, t, d], i) =>
+    `<figure>${coverHTML(g, {step: s})}<figcaption><b>${t}</b>${d}</figcaption></figure>` +
+    (i < 3 ? `<span class="op">${i < 2 ? '+' : '='}</span>` : '')).join('');
+}
+function renderBig(){
+  const g = GAMES[st.game], c = normalize(g.c);
+  document.getElementById('big').outerHTML = coverHTML(g).replace('<div class="cv', '<div id="big" class="cv');
+  document.getElementById('gameHint').innerHTML = sw(g.c, 'eredeti ' + g.c) + ' &nbsp;→&nbsp; ' + sw(c, c);
+  document.getElementById('bigInfo').textContent = `${g.n} · ${g.db} esemény az elmúlt hónapokban` + (g.warn ? ` · a szín hibás: ${g.warn}` : '');
+}
+function renderGrid(){
+  document.getElementById('grid').innerHTML = GAMES.map(g => {
+    const c = normalize(g.c);
+    return `<figure class="tile">${coverHTML(g)}<figcaption><span class="t">${g.n}</span>
+      <span class="s">${sw(g.c)}${c !== g.c.toUpperCase() ? ' → ' + sw(c) : ''}${g.warn ? '<span class="flag">hibás szín</span>' : ''}</span></figcaption></figure>`;
+  }).join('');
+}
+function renderAll(){ renderRecipe(); renderBig(); renderGrid(); }
+
+/* ── Vezérlők ── */
+const sel = document.getElementById('game');
+sel.innerHTML = GAMES.map((g, i) => `<option value="${i}">${g.n}</option>`).join('');
+sel.onchange = () => { st.game = +sel.value; renderRecipe(); renderBig(); };
+function renderThumbs(){
+  document.getElementById('thumbs').innerHTML = PHOTOS.map(p =>
+    `<button style="background-image:url('${p}')" data-p="${p}" aria-pressed="${p === st.photo}" aria-label="Minta fotó"></button>`).join('');
+}
+document.getElementById('thumbs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  st.photo = b.dataset.p; renderThumbs(); renderAll();
+};
+document.getElementById('file').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const url = URL.createObjectURL(f);
+  PHOTOS.unshift(url); if (PHOTOS.length > 8) PHOTOS.pop();
+  st.photo = url; renderThumbs(); renderAll();
+};
+document.getElementById('tint').oninput = e => { st.tint = e.target.value / 100; renderAll(); };
+function chips(id, key){
+  const el = document.getElementById(id);
+  el.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    st[key] = b.dataset.v;
+    el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    renderAll();
+  };
+}
+chips('pos', 'pos'); chips('lc', 'lc');
+
+/* ── Letöltés: ugyanez a recept vásznon (így dolgozna a képszerkesztő) ── */
+const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+document.getElementById('dl').onclick = async () => {
+  const g = GAMES[st.game], c = normalize(g.c), W = 1600, H = 900;
+  const cv = document.getElementById('cvs'), x = cv.getContext('2d');
+  await document.fonts.ready;
+  const img = await load(st.photo);
+  // 1. fotó, kitöltve és szürkére húzva
+  const k = Math.max(W / img.width, H / img.height), iw = img.width * k, ih = img.height * k;
+  x.save(); x.filter = 'grayscale(1) contrast(1.12) brightness(.82)';
+  x.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih); x.restore();
+  // 2. szín ráfestve + színátmenet alulról
+  x.save(); x.globalCompositeOperation = 'color'; x.globalAlpha = st.tint; x.fillStyle = c; x.fillRect(0, 0, W, H); x.restore();
+  const mix = (a, b, t) => { const p = h => [1,3,5].map(i => parseInt(h.substr(i, 2), 16)); const A = p(a), Bm = p(b);
+    return `rgb(${A.map((v, i) => Math.round(v * t + Bm[i] * (1 - t))).join(',')})`; };
+  let gr = x.createLinearGradient(0, H, 0, 0);
+  gr.addColorStop(0, mix(c, '#140610', .78));
+  gr.addColorStop(.38, c + '59'); gr.addColorStop(.7, c + '00');
+  x.fillStyle = gr; x.fillRect(0, 0, W, H);
+  gr = x.createLinearGradient(0, H, 0, 0);
+  gr.addColorStop(0, 'rgba(20,6,16,.55)'); gr.addColorStop(.45, 'rgba(20,6,16,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, W, H);
+  // 3. logó vagy név
+  const corner = st.pos === 'corner';
+  x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 32; x.shadowOffsetY = 10;
+  if (g.logo){
+    const L = await load(B + g.logo);
+    const mw = W * (corner ? .30 : .44), mh = W * (corner ? .13 : .24), s = Math.min(mw / L.width, mh / L.height);
+    const lw = L.width * s, lh = L.height * s;
+    const lx = corner ? W * .06 : (W - lw) / 2, ly = corner ? H - W * .06 - lh : (H - lh) / 2;
+    if (st.lc === 'white' && !g.keep){ x.filter = 'brightness(0) invert(1)'; }
+    x.drawImage(L, lx, ly, lw, lh);
+  } else {
+    x.fillStyle = '#fff'; x.font = `700 ${W * (corner ? .054 : .072)}px "Playfair Display SC", Georgia, serif`;
+    x.textAlign = corner ? 'left' : 'center'; x.textBaseline = corner ? 'alphabetic' : 'middle';
+    x.fillText(g.n, corner ? W * .06 : W / 2, corner ? H - W * .06 : H / 2, W * .8);
+  }
+  x.restore();
+  const a = document.createElement('a');
+  a.download = 'borito-' + g.n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/-$/, '') + '.jpg';
+  a.href = cv.toDataURL('image/jpeg', .9); a.click();
+};
+
+renderThumbs(); renderAll();
+</script>
+</body>
+</html>

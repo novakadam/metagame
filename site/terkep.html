@@ -175,7 +175,7 @@ const SINCE = [
 ];
 
 // Kanban. Ha a kártyákon változtatsz, emeld a BOARD_VERSION-t, így a böngészőkben tárolt sorrend is frissül.
-const BOARD_VERSION = "2026-12-17c";
+const BOARD_VERSION = "2026-12-17d";
 const COLUMNS = [
   { id: "backlog", title: "Backlog" },
   { id: "sprint", title: "Heti sprint", sub: "12.10-től a következő meetingig" },
@@ -185,7 +185,7 @@ const COLUMNS = [
 const TASKS = [
   // 12.10-i meeting
   { id: "fc3-css", col: "feedback", title: "Eseménynaptár: stílus a FullCalendar 3-hoz", who: "Ádám, Laci", detail: "Kész (12.17), Lacinak a design-esemenynaptar-fc3-2026-12-17 branchen: az event-calendar-fc3.css az event-calendar.css után töltődik, az EventsPage-ben a toolbar sorrendje, a gombfeliratok, a rövid napnevek és a cellák aránya a demó szerint." },
-  { id: "esemeny-kep", col: "feedback", title: "Események képe: alapértelmezett borítók", who: "Ádám, Laci, Csaba", detail: "Javaslat kész (esemeny-kepek.html), Csabinak tetszett (12.17). Saját kép már most feltölthető, és a játék kiválasztásakor jön egy kép. 1.0: színes háttér a fő játékokra, a többinek Metagame-alap (pl. Wargame asztalfoglalás). 2.0: korábbi eseményfotókból. Lacitól: honnan jön a kép, és a játékok listája színnel." },
+  { id: "esemeny-kep", col: "feedback", title: "Események képe: alapértelmezett borítók", who: "Ádám, Laci, Csaba", detail: "Javaslat kész (esemeny-kepek.html), Csabinak tetszett (12.17). Egységes recept (esemeny-borito.html): fotó szürkén, rá a játék színe és színátmenet, felül a logó; élesítésre a képszerkesztő gyártja a JPG-t, februártól az oldal is összerakhatja. Saját kép már most feltölthető, és a játék kiválasztásakor jön egy kép. 1.0: színes háttér a fő játékokra, a többinek Metagame-alap (pl. Wargame asztalfoglalás). 2.0: korábbi eseményfotókból. Lacitól: honnan jön a kép, és a játékok listája színnel." },
   { id: "orak", col: "sprint", title: "Hátralévő órák és mire használnánk", who: "Ádám, Andris", detail: "Mennyi óra van még a szerződésből, és a javítások mellett milyen dizájn-munka jöhet: go-live poszt és hírlevél, Facebook-fejléc, havi versenyposzt-keret." },
   { id: "andris-marketing", col: "sprint", title: "Januári marketing- és dizájnfeladatok listája", who: "Andris", detail: "Hírlevél, Facebook-posztok, havi verseny-keret, a go-live és a Metagame 3 kommunikációja." },
   { id: "andris-kepforras", col: "backlog", title: "Képforrások listája kiadónként", who: "Andris", detail: "Honnan jönnek a termékképek és adatok (kiadói portálok, nagyker, BoardGameGeek, belépéses vagy nyilvános). Valószínűleg az ünnepek után." },
@@ -353,6 +353,7 @@ const LINKS = [
     ["Eseménynaptár", "events-sotet.html", null],
     ["Esemény oldala", "event-detail-sotet.html", null],
     ["Események képe: javaslat", "esemeny-kepek.html", null, "rendszerenkénti borító feltöltés nélkül, kiemelt eseménynél saját kép"],
+    ["Egységes esemény-borítók", "esemeny-borito.html", null, "fotó + a játék színe + logó, kipróbálható, JPG-letöltéssel; mind a 22 játék az élő színekkel"],
     ["Klub", "klub-sotet.html", null],
     ["Klub bemutató", "klub-bemutato-sotet.html", null],
     ["Ligák", "liga-sotet.html", null],
