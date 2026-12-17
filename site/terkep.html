@@ -173,7 +173,7 @@ const SINCE = [
 ];
 
 // Kanban. Ha a kártyákon változtatsz, emeld a BOARD_VERSION-t, így a böngészőkben tárolt sorrend is frissül.
-const BOARD_VERSION = "2026-12-17a";
+const BOARD_VERSION = "2026-12-17b";
 const COLUMNS = [
   { id: "backlog", title: "Backlog" },
   { id: "sprint", title: "Heti sprint", sub: "12.10-től a következő meetingig" },
@@ -182,7 +182,7 @@ const COLUMNS = [
 ];
 const TASKS = [
   // 12.10-i meeting
-  { id: "fc3-css", col: "feedback", title: "Eseménynaptár: stílus a FullCalendar 3-hoz", who: "Ádám, Laci", detail: "Kész (12.17): css/components/event-calendar-fc3.css, az event-calendar.css után kell betölteni. A fájl eleje leírja a javasolt naptár-beállítást (gombok sorrendje, Ma, Havi, Hét, Nap, Lista, rövid napnevek)." },
+  { id: "fc3-css", col: "feedback", title: "Eseménynaptár: stílus a FullCalendar 3-hoz", who: "Ádám, Laci", detail: "Kész (12.17), Lacinak a design-esemenynaptar-fc3-2026-12-17 branchen: az event-calendar-fc3.css az event-calendar.css után töltődik, az EventsPage-ben a toolbar sorrendje, a gombfeliratok, a rövid napnevek és a cellák aránya a demó szerint." },
   { id: "esemeny-kep", col: "feedback", title: "Események képe: rendszerenkénti borító", who: "Ádám, Andris", detail: "Javaslat kész (12.17, esemeny-kepek.html). Csak logó helyett a rendszer színéből és logójából összeálló borító, kiemelt eseménynél saját kép." },
   { id: "orak", col: "sprint", title: "Hátralévő órák és mire használnánk", who: "Ádám, Andris", detail: "Mennyi óra van még a szerződésből, és a javítások mellett milyen dizájn-munka jöhet: go-live poszt és hírlevél, Facebook-fejléc, havi versenyposzt-keret." },
   { id: "andris-marketing", col: "sprint", title: "Januári marketing- és dizájnfeladatok listája", who: "Andris", detail: "Hírlevél, Facebook-posztok, havi verseny-keret, a go-live és a Metagame 3 kommunikációja." },
@@ -373,6 +373,7 @@ const LINKS = [
   ]},
   { group: "Fejlesztés", items: [
     ["UAT (Laci tesztszervere)", "https://uat.metagames.hu/", null, "itt él a sötét dizájn"],
+    ["Eseménynaptár branch (12.17)", "https://issues.tracktime.hu/metagame/metagame-web/-/tree/design-esemenynaptar-fc3-2026-12-17", null, "a FullCalendar 3-as stílus és a naptár beállításai az EventsPage-ben"],
     ["A javítások branche (10.21–11.03)", "https://issues.tracktime.hu/metagame/metagame-web/-/tree/design-javitasok-2026-10-21", null, "a 10.14-i pénztár-javításokkal és a lábléccel együtt"],
     ["A 10.08-i javítások branche", "https://issues.tracktime.hu/metagame/metagame-web/-/tree/design-sotet-javitas-2026-10-08", null, "a UAT-átnézés javításai"],
     ["Az átvezetés branche a GitLabon", "https://issues.tracktime.hu/metagame/metagame-web/-/tree/design-sotet-2026-09-24", null, "leírás és tesztlista a DESIGN-SOTET-2026-09-24.md-ben"],
