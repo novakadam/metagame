@@ -32,28 +32,28 @@ code{font:500 13px/1.4 ui-monospace,Menlo,monospace;color:var(--gold-ring)}
 
 /* ── A borító: három réteg ─────────────────────────────────────────
    1. fotó, szürkére húzva
-   2. a játék színe: ráfestve a fotóra + színátmenet alulról
+   2. sötét bordó átmenet + középen a játék színének fénye (a fotót enyhén át is színezi)
    3. logó (fehérre állítva) vagy a játék neve
    A --c a játék színe, egy sávba igazítva (JS-ben, lásd normalize()). */
 .cv{--c:#B38A24;--tint:.8;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;
   background:#140610;isolation:isolate;container-type:inline-size;display:grid}
 .cv__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
-  filter:grayscale(1) contrast(1.12) brightness(.82)}
+  filter:grayscale(1) blur(2px) brightness(.62) contrast(1.05);transform:scale(1.04)}
 .cv__tint{position:absolute;inset:0;z-index:1;background:var(--c);mix-blend-mode:color;opacity:var(--tint)}
 .cv__fade{position:absolute;inset:0;z-index:2;
   background:
-    linear-gradient(to top, color-mix(in oklab,var(--c) 78%,#140610) 0%, color-mix(in oklab,var(--c) 35%,transparent) 38%, transparent 70%),
-    linear-gradient(to top, rgba(20,6,16,.55) 0%, transparent 45%)}
+    radial-gradient(ellipse 60% 70% at 50% 55%, color-mix(in srgb,var(--c) 72%,transparent) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(64,2,44,.5) 0%, rgba(20,6,16,.82) 100%)}
 .cv__mark{position:relative;z-index:3;align-self:center;justify-self:center;display:grid;place-items:center;
   width:100%;padding:0 10%}
-.cv__logo{max-width:44cqw;max-height:24cqw;width:auto;height:auto;object-fit:contain;
+.cv__logo{max-width:50cqw;max-height:26cqw;width:auto;height:auto;object-fit:contain;
   filter:brightness(0) invert(1) drop-shadow(0 .6cqw 2cqw rgba(0,0,0,.55))}
 .cv--logo-color .cv__logo{filter:drop-shadow(0 .6cqw 2cqw rgba(0,0,0,.55))}
-.cv__name{font:700 7.2cqw/1 var(--sc);letter-spacing:.04em;color:#fff;text-align:center;
+.cv__name{font:700 calc(10cqw * var(--k,1))/1.04 var(--sc);letter-spacing:.04em;color:#fff;text-align:center;
   text-shadow:0 .5cqw 2.2cqw rgba(0,0,0,.55);text-wrap:balance}
 .cv--corner .cv__mark{align-self:end;justify-self:start;place-items:start;padding:0 0 6cqw 6cqw;width:auto}
-.cv--corner .cv__logo{max-width:30cqw;max-height:13cqw}
-.cv--corner .cv__name{font-size:5.4cqw;text-align:left}
+.cv--corner .cv__logo{max-width:36cqw;max-height:15cqw}
+.cv--corner .cv__name{font-size:calc(7cqw * var(--k,1));text-align:left}
 
 /* ── Recept: fotó + szín + logó = borító ───────────────────────── */
 .recipe{display:grid;grid-template-columns:repeat(7,auto);align-items:center;gap:14px;justify-content:start}
@@ -64,7 +64,7 @@ code{font:500 13px/1.4 ui-monospace,Menlo,monospace;color:var(--gold-ring)}
 .cv--step-photo .cv__tint,.cv--step-photo .cv__fade,.cv--step-photo .cv__mark{display:none}
 .cv--step-color{background:#140610}
 .cv--step-color .cv__bg,.cv--step-color .cv__mark{display:none}
-.cv--step-color .cv__tint{mix-blend-mode:normal;opacity:.35}
+.cv--step-color .cv__tint{display:none}
 .cv--step-logo{background:repeating-conic-gradient(#2a1020 0 25%,#1e0a16 0 50%) 0 0/16px 16px}
 .cv--step-logo .cv__bg,.cv--step-logo .cv__tint,.cv--step-logo .cv__fade{display:none}
 @media (max-width:900px){.recipe{grid-template-columns:1fr 1fr;justify-content:stretch}.recipe .op{display:none}.recipe figure{width:auto}}
@@ -128,7 +128,7 @@ canvas{display:none}
 <header>
   <span class="eyebrow">Eseménynaptár · borítók</span>
   <h1>Egy fotó, egy szín, egy logó</h1>
-  <p>Most minden játéknál más stílusú kép van: régi bannerek felirattal, logók, képernyőképek. Ezt úgy hoznám egységbe, hogy a borító mindig ugyanabból a három rétegből álljon. Alul egy fotó, amit szürkére húzunk, rá jön a játék színe és egy színátmenet, legfelül pedig a logó. A fotó lehet bármilyen, a végeredmény mindig Metagame-es lesz.</p>
+  <p>Most minden játéknál más stílusú kép van: régi bannerek felirattal, logók, képernyőképek. Ezt úgy hoznám egységbe, hogy a borító mindig ugyanabból a három rétegből álljon. Alul egy fotó, amit szürkére húzunk, rá jön a Metagame sötét bordója és középen a játék színének fénye, legfelül pedig a logó. A fotó lehet bármilyen, a végeredmény mindig Metagame-es lesz.</p>
 </header>
 
 <section>
@@ -160,7 +160,7 @@ canvas{display:none}
       </div>
       <div class="field">
         <label for="tint">A szín ereje a fotón</label>
-        <input type="range" id="tint" min="0" max="100" value="80">
+        <input type="range" id="tint" min="0" max="100" value="30">
       </div>
       <div class="field">
         <span class="lbl">Logó helye</span>
@@ -228,11 +228,11 @@ canvas{display:none}
     <summary class="hint" style="cursor:pointer">A recept CSS-ben (Lacinak)</summary>
     <pre>.mg-event-cover        { --c: /* a játék színe, igazítva */; position:relative; aspect-ratio:16/9; overflow:hidden; isolation:isolate; }
 .mg-event-cover__bg    { position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-                         filter:grayscale(1) contrast(1.12) brightness(.82); }
-.mg-event-cover__tint  { position:absolute; inset:0; background:var(--c); mix-blend-mode:color; opacity:.8; }
+                         filter:grayscale(1) blur(2px) brightness(.62); }
+.mg-event-cover__tint  { position:absolute; inset:0; background:var(--c); mix-blend-mode:color; opacity:.3; }
 .mg-event-cover__fade  { position:absolute; inset:0;
-                         background:linear-gradient(to top, color-mix(in oklab,var(--c) 78%,#140610) 0%,
-                                    color-mix(in oklab,var(--c) 35%,transparent) 38%, transparent 70%); }
+                         background:radial-gradient(ellipse 60% 70% at 50% 55%, color-mix(in srgb,var(--c) 72%,transparent) 0%, transparent 72%),
+                                    linear-gradient(180deg, rgba(64,2,44,.5) 0%, rgba(20,6,16,.82) 100%); }
 .mg-event-cover__logo  { position:relative; filter:brightness(0) invert(1); }
 
 /* a szín igazítása CSS-ben is megy, modern böngészőben: */
@@ -311,11 +311,14 @@ function normalize(hex){
 }
 
 /* ── Állapot ── */
-const st = {game: 0, photo: PHOTOS[0], tint: .8, pos: 'center', lc: 'white'};
+const st = {game: 0, photo: PHOTOS[0], tint: .3, pos: 'center', lc: 'white'};
+
+// hosszú szónál kisebb betű, hogy kiférjen
+const nameK = n => Math.min(1, 11 / Math.max(...n.split(' ').map(w => w.length)));
 
 function coverHTML(g, opts = {}){
   const c = normalize(g.c);
-  const mark = g.logo ? `<img class="cv__logo" src="${B + g.logo}" alt="${g.n}">` : `<div class="cv__name">${g.n}</div>`;
+  const mark = g.logo ? `<img class="cv__logo" src="${B + g.logo}" alt="${g.n}">` : `<div class="cv__name" style="--k:${nameK(g.n)}">${g.n}</div>`;
   const cls = ['cv', opts.step ? 'cv--step-' + opts.step : '', st.pos === 'corner' ? 'cv--corner' : '', (st.lc === 'color' || g.keep) ? 'cv--logo-color' : ''].join(' ');
   return `<div class="${cls}" style="--c:${c};--tint:${st.tint}">
     <img class="cv__bg" src="${opts.photo || st.photo}" alt="">
@@ -326,7 +329,7 @@ const sw = (hex, label) => `<span class="sw"><i style="background:${hex}"></i>${
 
 function renderRecipe(){
   const g = GAMES[st.game];
-  const steps = [['photo','1. Fotó','szürkére húzva'],['color','2. Szín','a játék színéből, igazítva'],['logo','3. Logó','fehérre állítva'],[null,'Borító','egymásra téve']];
+  const steps = [['photo','1. Fotó','szürkére húzva'],['color','2. Sötét + szín','bordó, középen a játék színe'],['logo','3. Logó','fehérre állítva'],[null,'Borító','egymásra téve']];
   document.getElementById('recipe').innerHTML = steps.map(([s, t, d], i) =>
     `<figure>${coverHTML(g, {step: s})}<figcaption><b>${t}</b>${d}</figcaption></figure>` +
     (i < 3 ? `<span class="op">${i < 2 ? '+' : '='}</span>` : '')).join('');
@@ -385,33 +388,43 @@ document.getElementById('dl').onclick = async () => {
   const img = await load(st.photo);
   // 1. fotó, kitöltve és szürkére húzva
   const k = Math.max(W / img.width, H / img.height), iw = img.width * k, ih = img.height * k;
-  x.save(); x.filter = 'grayscale(1) contrast(1.12) brightness(.82)';
-  x.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih); x.restore();
-  // 2. szín ráfestve + színátmenet alulról
+  x.save(); x.filter = 'grayscale(1) blur(5px) brightness(.62) contrast(1.05)';
+  x.drawImage(img, (W - iw * 1.04) / 2, (H - ih * 1.04) / 2, iw * 1.04, ih * 1.04); x.restore();
+  // 2. a fotó enyhe átszínezése a játék színével
   x.save(); x.globalCompositeOperation = 'color'; x.globalAlpha = st.tint; x.fillStyle = c; x.fillRect(0, 0, W, H); x.restore();
-  const mix = (a, b, t) => { const p = h => [1,3,5].map(i => parseInt(h.substr(i, 2), 16)); const A = p(a), Bm = p(b);
-    return `rgb(${A.map((v, i) => Math.round(v * t + Bm[i] * (1 - t))).join(',')})`; };
-  let gr = x.createLinearGradient(0, H, 0, 0);
-  gr.addColorStop(0, mix(c, '#140610', .78));
-  gr.addColorStop(.38, c + '59'); gr.addColorStop(.7, c + '00');
-  x.fillStyle = gr; x.fillRect(0, 0, W, H);
-  gr = x.createLinearGradient(0, H, 0, 0);
-  gr.addColorStop(0, 'rgba(20,6,16,.55)'); gr.addColorStop(.45, 'rgba(20,6,16,0)');
+  // sötét Metagame-alap + a játék színének fénye középen
+  x.save(); x.translate(W / 2, H * .55); x.scale(1, (.7 * H) / (.6 * W));
+  let gr = x.createRadialGradient(0, 0, 0, 0, 0, .6 * W);
+  gr.addColorStop(0, c + 'B8'); gr.addColorStop(.72, c + '00');
+  x.fillStyle = gr; x.fillRect(-W, -W, 2 * W, 2 * W); x.restore();
+  gr = x.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0, 'rgba(64,2,44,.5)'); gr.addColorStop(1, 'rgba(20,6,16,.82)');
   x.fillStyle = gr; x.fillRect(0, 0, W, H);
   // 3. logó vagy név
   const corner = st.pos === 'corner';
   x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 32; x.shadowOffsetY = 10;
   if (g.logo){
     const L = await load(B + g.logo);
-    const mw = W * (corner ? .30 : .44), mh = W * (corner ? .13 : .24), s = Math.min(mw / L.width, mh / L.height);
+    const mw = W * (corner ? .36 : .50), mh = W * (corner ? .15 : .26), s = Math.min(mw / L.width, mh / L.height);
     const lw = L.width * s, lh = L.height * s;
     const lx = corner ? W * .06 : (W - lw) / 2, ly = corner ? H - W * .06 - lh : (H - lh) / 2;
     if (st.lc === 'white' && !g.keep){ x.filter = 'brightness(0) invert(1)'; }
     x.drawImage(L, lx, ly, lw, lh);
   } else {
-    x.fillStyle = '#fff'; x.font = `700 ${W * (corner ? .054 : .072)}px "Playfair Display SC", Georgia, serif`;
-    x.textAlign = corner ? 'left' : 'center'; x.textBaseline = corner ? 'alphabetic' : 'middle';
-    x.fillText(g.n, corner ? W * .06 : W / 2, corner ? H - W * .06 : H / 2, W * .8);
+    const fs = W * (corner ? .07 : .10) * nameK(g.n);
+    x.fillStyle = '#fff'; x.font = `700 ${fs}px "Playfair Display SC", Georgia, serif`;
+    x.textAlign = corner ? 'left' : 'center'; x.textBaseline = 'middle';
+    // ha nem fér ki egy sorba, kettébontja (mint a text-wrap:balance)
+    let lines = [g.n];
+    if (x.measureText(g.n).width > W * .8){
+      const w = g.n.split(' '); let best = null;
+      for (let k = 1; k < w.length; k++){ const a = w.slice(0, k).join(' '), b = w.slice(k).join(' ');
+        const m = Math.max(x.measureText(a).width, x.measureText(b).width); if (!best || m < best[0]) best = [m, [a, b]]; }
+      if (best) lines = best[1];
+    }
+    const lh = fs * 1.02, tx = corner ? W * .06 : W / 2;
+    const y0 = corner ? H - W * .06 - lh * (lines.length - .5) : H / 2 - lh * (lines.length - 1) / 2;
+    lines.forEach((t, k) => x.fillText(t, tx, y0 + k * lh, W * .88));
   }
   x.restore();
   const a = document.createElement('a');
