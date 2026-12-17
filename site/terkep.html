@@ -167,13 +167,15 @@ const STATUS = [
 
 // Ami az előző meeting óta készült. Meeting után ürítjük és újrakezdjük.
 const SINCE = [
+  { date: "12.17", text: "Heti meeting Csabival: január végi élesítés, addig semmi új, csak tesztelés és javítás. Az új ötletek backlogba, februártól. Levél Lacinak arról, mit vár még tőlem." },
+  { date: "12.17", text: "Eseménynaptár: a FullCalendar 3-as stílus Laci GitLab-repójában, a design-esemenynaptar-fc3-2026-12-17 branchen." },
   { date: "12.17", text: "Eseménynaptár: elkészült a stílus a UAT-on futó FullCalendar 3-hoz (event-calendar-fc3.css). Havi, heti és lista nézetben a demó szerint néz ki, a javasolt beállításokat a fájl eleje leírja." },
   { date: "12.17", text: "Események képe: javaslat rendszerenkénti borítóra, ami a rendszer színéből és logójából áll össze, feltöltés nélkül. Kiemelt eseménynél saját kép." },
   { date: "12.17", text: "Termékoldal, Kosárba feljebb: a készletnél kikerült a lenyíló, a sor egyben mondja el, mi hol kapható." },
 ];
 
 // Kanban. Ha a kártyákon változtatsz, emeld a BOARD_VERSION-t, így a böngészőkben tárolt sorrend is frissül.
-const BOARD_VERSION = "2026-12-17b";
+const BOARD_VERSION = "2026-12-17c";
 const COLUMNS = [
   { id: "backlog", title: "Backlog" },
   { id: "sprint", title: "Heti sprint", sub: "12.10-től a következő meetingig" },
@@ -183,11 +185,14 @@ const COLUMNS = [
 const TASKS = [
   // 12.10-i meeting
   { id: "fc3-css", col: "feedback", title: "Eseménynaptár: stílus a FullCalendar 3-hoz", who: "Ádám, Laci", detail: "Kész (12.17), Lacinak a design-esemenynaptar-fc3-2026-12-17 branchen: az event-calendar-fc3.css az event-calendar.css után töltődik, az EventsPage-ben a toolbar sorrendje, a gombfeliratok, a rövid napnevek és a cellák aránya a demó szerint." },
-  { id: "esemeny-kep", col: "feedback", title: "Események képe: rendszerenkénti borító", who: "Ádám, Andris", detail: "Javaslat kész (12.17, esemeny-kepek.html). Csak logó helyett a rendszer színéből és logójából összeálló borító, kiemelt eseménynél saját kép." },
+  { id: "esemeny-kep", col: "feedback", title: "Események képe: alapértelmezett borítók", who: "Ádám, Laci, Csaba", detail: "Javaslat kész (esemeny-kepek.html), Csabinak tetszett (12.17). Saját kép már most feltölthető, és a játék kiválasztásakor jön egy kép. 1.0: színes háttér a fő játékokra, a többinek Metagame-alap (pl. Wargame asztalfoglalás). 2.0: korábbi eseményfotókból. Lacitól: honnan jön a kép, és a játékok listája színnel." },
   { id: "orak", col: "sprint", title: "Hátralévő órák és mire használnánk", who: "Ádám, Andris", detail: "Mennyi óra van még a szerződésből, és a javítások mellett milyen dizájn-munka jöhet: go-live poszt és hírlevél, Facebook-fejléc, havi versenyposzt-keret." },
   { id: "andris-marketing", col: "sprint", title: "Januári marketing- és dizájnfeladatok listája", who: "Andris", detail: "Hírlevél, Facebook-posztok, havi verseny-keret, a go-live és a Metagame 3 kommunikációja." },
   { id: "andris-kepforras", col: "backlog", title: "Képforrások listája kiadónként", who: "Andris", detail: "Honnan jönnek a termékképek és adatok (kiadói portálok, nagyker, BoardGameGeek, belépéses vagy nyilvános). Valószínűleg az ünnepek után." },
-  { id: "andris-laci-kerdesek", col: "sprint", title: "Kérdések Lacinak: esemény képe, klubélet", who: "Andris", detail: "Lehet-e az eseménynek saját képmezője a rendszer logója helyett. Mit ért a klubélet dinamikus részén." },
+  { id: "laci-elesites", col: "sprint", title: "Laci: mit vár még tőlem a január végi élesítéshez", who: "Ádám, Laci", detail: "Levél 12.17: hova töltsem a frissítéseket, a JS az övé-e, a UAT-os háttéreltávolítás (galéria checkbox) mit csinál és fizetős-e, eseményképek forrása, levelek szövegének átadása, Klubhelyiség." },
+  { id: "csabi-levelek", col: "sprint", title: "Vásárlói levelek javításai olvasható formában", who: "Csaba", detail: "Pl. átvételi emlékeztető: 3 naptári nap, nem munkanap. Logó és rendelésszám minden levélben, rendelésszám a tárgyban. Utána a sablonokban véglegesítem a szöveget, Laci onnan emeli át." },
+  { id: "csabi-fotok", col: "sprint", title: "Eseményfotók megosztása (Google Drive?)", who: "Csaba", detail: "A srácoktól megkérdezi, van-e gyűjtemény. Ebből válogatnám a 2.0-s eseményháttereket." },
+  { id: "kepszerk-exe", col: "sprint", title: "Képfeldolgozó exe elküldése Csabiéknak", who: "Ádám", detail: "Windowsos exe, első indításkor 1 GB-os modellt tölt le, helyben fut. Három mappa: termékképek (háttér le), egyéb képek (csak méretezés), problémás képek (kártyavédő, tükröződés: nyersebb körbevágás)." },
   { id: "ai-admin", col: "backlog", title: "AI-s adminautomatizálás", who: "Ádám, Laci", detail: "Termékleírás Metagame hangon, adatgyűjtés vonalkód alapján, jóváhagyó felület, API-n piszkozatként az adminba, készletfigyelés, posztok.", tag: "go-live után" },
   // korábbi sprint
   { id: "pd-golive", col: "done", title: "Termékoldal: a végleges elrendezés", who: "Ádám", detail: "A 11.18-i meetingen eldőlt: egy oldal, a leírás középen, a kiszállítás a Kosárba alatt, jobbra Miért nálunk. Rövid leírás, címkék, Specifikáció és Szállítás/Garancia lenyíló nélkül." },
@@ -296,9 +301,11 @@ const TASKS = [
 
 const QUESTIONS = [
   { topic: "Pénztár", q: "Telefonszám: országkód-lenyíló, vagy beírós mező, ami + jellel indul? És milyen formátumot vár a GLS?", who: "Andris, Laci" },
+  { topic: "Átadás", q: "Hova töltsem a frissítéseket (dátumos branchek vagy egy állandó)? És a JavaScript már teljesen Lacié?", who: "Laci" },
+  { topic: "Képszerkesztő", q: "Mit csinál a UAT-on a galéria háttéreltávolító checkboxa, milyen szolgáltatással megy, és hogyan viszonyul a raktári exéhez?", who: "Laci" },
   { topic: "Go-live", q: "Az új oldal és a Metagame 3 klubnyitás együtt induljon, vagy külön? Javaslatom egy tesztidőszakos soft launch, és utána a kommunikáció.", who: "Andris, Csaba" },
   { topic: "Termékoldal", q: "A Kosárba feljebb változat (ár és Kosárba fent, készlet egy sorban) legyen a végleges?", who: "Andris" },
-  { topic: "Események", q: "Lehet-e az eseménynek saját, nem kötelező képe? Ha üres, a rendszer borítója jönne (esemeny-kepek.html).", who: "Laci" },
+  { topic: "Események", q: "Honnan jön az esemény képe, ha kiválasztják a játékot (pl. Yu-Gi-Oh)? Ha a játék adatlapjáról, a borítókat csak fel kell tölteni. Kihúzható a játékok listája színnel?", who: "Laci" },
   { topic: "Klubhelyiség", q: "Mi legyen dinamikus? Javaslatom: csak a közelgő események, a galéria és a vélemények lehetnek statikusak.", who: "Laci, Andris" },
   { topic: "Keret", q: "Meddig szól a szerződés, és mennyi óra van még hátra belőle?", who: "Andris, Ádám" },
   { topic: "Pénztár", q: "A darabszám kézzel is beírható legyen, vagy csak a plusz-mínusz gombokkal? A jegyzetben mindkettő szerepel.", who: "Laci, Andris" },
@@ -382,6 +389,8 @@ const LINKS = [
 ];
 
 const DECISIONS = [
+  { date: "12.17", text: "A január végi élesítésig csak tesztelés és javítás, semmi új. Az ötletek backlogba kerülnek, februártól nézzük őket Lacival. Ha januárban nincs nálam átadandó, kihagyhatunk egy hónapot." },
+  { date: "12.17", text: "A raktár 12.28-án költözik, 01.02-án leltár. A következő meeting január elején." },
   { date: "12.10", text: "A rendszerek színt kapnak, az események ezt használják. A cikkeket kézzel kötjük rendszerhez." },
   { date: "12.10", text: "Társasjátéknál nem lesz Ehhez még jól jön blokk, TCG-nél igen, szintekkel (egy az egyhez, Magic-méret több játékhoz)." },
   { date: "12.10", text: "A képszerkesztő egyelőre a raktári gépen fut, mappafigyeléssel. A szerveres és API-s irány, és a többi AI-s ötlet a go-live utánra kerül." },
