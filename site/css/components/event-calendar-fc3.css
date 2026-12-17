@@ -1,0 +1,540 @@
+/*
+ * event-calendar-fc3.css – Metagame téma a FullCalendar 3.x-hez (Wicket jQuery UI Calendar)
+ *
+ * A UAT a wicket-jquery-ui naptárát használja: FullCalendar 3.10.2, jQuery UI témával
+ * (theme: true → ui-widget / ui-state-* / ui-icon classok). Az event-calendar.css
+ * a FullCalendar 5-re készült, annak szelektorai itt nem találnak.
+ *
+ * Betöltés: az event-calendar.css UTÁN (az oldal-layout, szűrő, legenda, tooltip onnan jön),
+ * és a Wicket fullcalendar.css + jQuery UI CSS után.
+ *
+ * Javasolt naptár-beállítás, hogy a demóval egyezzen (Options a CalendarBehavior-ben):
+ *   header: { left: 'prev,next today', center: 'title', right: 'month,agendaWeek,agendaDay,listMonth' }
+ *   buttonText: { today: 'Ma', month: 'Havi', week: 'Hét', day: 'Nap', list: 'Lista' }
+ *   firstDay: 1, locale: 'hu', height: 'auto', eventLimit: 3, navLinks: true, nowIndicator: true,
+ *   minTime: '08:00:00', allDayText: 'Egész nap', timeFormat: 'H:mm', slotLabelFormat: 'HH:mm',
+ *   titleFormat: 'YYYY. MMMM', dayNamesShort: ['V','H','K','Sze','Cs','P','Szo']
+ * (a magyar locale-ban a szerda és a szombat is „Sz”, ezért kell a dayNamesShort)
+ * Kipróbálva a UAT /esemenyek oldalán (2026.12.17.): havi, heti idősávos, lista nézet.
+ * A vesszővel írt gombok egy csoportba kerülnek (fc-button-group), a szóközzel írtak külön állnak.
+ * Esemény színe: az esemény "color" mezője (a rendszer színe), vagy className: 'fc-event--magic' stb.
+ */
+
+/* ── ALAP: a jQuery UI widget betűi és színei helyett a mieink ───────── */
+
+.fc.ui-widget,
+.fc .ui-widget {
+  font-family: var(--font-body);
+  font-size: inherit;
+  color: var(--color-text);
+}
+
+.fc .ui-widget-content,
+.fc .ui-widget-header {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border-muted);
+}
+
+.fc th,
+.fc td,
+.fc hr,
+.fc thead,
+.fc tbody,
+.fc .fc-row,
+.fc .fc-divider,
+.fc .fc-popover,
+.fc .fc-list-view {
+  border-color: var(--color-border-muted);
+}
+
+.fc a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── TOOLBAR ─────────────────────────────────────────────────────────── */
+
+.fc .fc-toolbar.fc-header-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: var(--space-lg);
+}
+
+.fc .fc-toolbar > div {
+  float: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fc .fc-toolbar .fc-center {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.fc .fc-toolbar .fc-left { order: 1; }
+.fc .fc-toolbar .fc-center { order: 2; }
+.fc .fc-toolbar .fc-right { order: 3; }
+
+/* a v3 float-tisztítója flex mellett fölösleges */
+.fc .fc-toolbar .fc-clear {
+  display: none;
+}
+
+/* a v3 margin-left: .75em-mel tolja el a csoportokat, ezt a gap adja */
+.fc .fc-toolbar > * > :not(:first-child) {
+  margin-left: 0;
+}
+
+.fc .fc-toolbar h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text);
+  text-transform: capitalize;
+}
+
+/* ── GOMBOK ──────────────────────────────────────────────────────────── */
+
+.fc .fc-toolbar .ui-button,
+.fc .fc-toolbar .fc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  min-height: 35px;
+  margin: 0;
+  padding: 6px 14px;
+  background: var(--color-gold);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-xs);
+  color: var(--color-bg);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow: none;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.fc .fc-toolbar .ui-button.ui-state-hover,
+.fc .fc-toolbar .ui-button:hover {
+  background: var(--color-gold-ring);
+  border-color: var(--color-gold-ring);
+  color: var(--color-bg);
+}
+
+.fc .fc-toolbar .ui-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(179, 138, 36, 0.3);
+}
+
+/* aktív nézet */
+.fc .fc-toolbar .ui-button.ui-state-active,
+.fc .fc-toolbar .ui-button.ui-state-down {
+  background: var(--color-gold-ring);
+  border-color: var(--color-gold-ring);
+  color: var(--color-bg);
+}
+
+/* csoportban a gombok összeérnek, csak a két szélső kerek */
+.fc .fc-toolbar .fc-button-group {
+  display: inline-flex;
+}
+
+.fc .fc-toolbar .fc-button-group > .ui-button {
+  border-radius: 0;
+}
+
+.fc .fc-toolbar .fc-button-group > .ui-button:first-child {
+  border-radius: var(--radius-xs) 0 0 var(--radius-xs);
+}
+
+.fc .fc-toolbar .fc-button-group > .ui-button:last-child {
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+}
+
+/* Ma: körvonalas */
+.fc .fc-toolbar .fc-today-button {
+  background: transparent;
+  border: 1.5px solid var(--color-gold);
+  color: var(--color-gold);
+}
+
+.fc .fc-toolbar .fc-today-button:hover {
+  background: var(--color-gold);
+  color: var(--color-bg);
+}
+
+.fc .fc-toolbar .fc-today-button.ui-state-disabled {
+  background: transparent;
+  border-color: var(--color-border-muted);
+  color: var(--color-text-muted);
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Előző / következő: a jQuery UI ikon-sprite helyett CSS-nyíl */
+.fc .fc-toolbar .fc-prev-button,
+.fc .fc-toolbar .fc-next-button {
+  padding: 6px 12px;
+}
+
+.fc .fc-toolbar .ui-icon {
+  position: relative;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  background: none;
+  text-indent: 0;
+  overflow: visible;
+}
+
+.fc .fc-toolbar .ui-icon::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+}
+
+.fc .fc-toolbar .ui-icon-circle-triangle-w::before {
+  transform: translate(-30%, -50%) rotate(-45deg);
+}
+
+.fc .fc-toolbar .ui-icon-circle-triangle-e::before {
+  transform: translate(-70%, -50%) rotate(135deg);
+}
+
+/* ── NAPFEJLÉC (H, K, Sze...) ────────────────────────────────────────── */
+
+.fc th.fc-day-header {
+  padding: 10px 4px;
+  background: rgba(42, 0, 32, 0.5);
+  border-color: var(--color-border-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.fc th.fc-day-header a,
+.fc th.fc-day-header span {
+  color: inherit;
+}
+
+/* ── NAPZELLÁK (havi nézet) ──────────────────────────────────────────── */
+
+.fc .fc-day-grid .fc-day {
+  transition: background var(--transition-fast);
+}
+
+.fc .fc-day-grid .fc-day:hover {
+  background: rgba(179, 138, 36, 0.05);
+}
+
+.fc .fc-day-top .fc-day-number {
+  padding: 8px;
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.fc a.fc-day-number:hover {
+  color: var(--color-gold);
+}
+
+/* mai nap: a jQuery UI sárga ui-state-highlight helyett halvány arany */
+.fc .fc-day.fc-today,
+.fc .fc-day.ui-state-highlight,
+.fc .fc-bg .fc-today,
+.fc .fc-time-grid .fc-today {
+  background: rgba(179, 138, 36, 0.08);
+  border-color: var(--color-border-muted);
+}
+
+.fc .fc-day-top.fc-today .fc-day-number {
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+.fc .fc-day-top.fc-other-month {
+  opacity: 1;
+}
+
+.fc .fc-day-top.fc-other-month .fc-day-number {
+  opacity: 0.35;
+}
+
+/* ── ESEMÉNYEK ───────────────────────────────────────────────────────── */
+
+.fc .fc-event {
+  border: none;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-gold);
+  color: var(--color-bg);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: opacity var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.fc .fc-event:hover {
+  color: #fff;
+  opacity: 0.85;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ha az esemény színt kap (color mező), a szöveg fehér, mint a demóban */
+.fc .fc-event[style*="background-color"] {
+  color: #fff;
+}
+
+.fc .fc-day-grid-event {
+  margin: 0 2px 2px;
+  padding: 2px 6px;
+}
+
+.fc .fc-day-grid-event .fc-content {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fc .fc-event .fc-time {
+  margin-right: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: inherit;
+  opacity: 0.8;
+}
+
+.fc .fc-event .fc-title {
+  font-weight: 500;
+}
+
+/* "+2 további" */
+.fc a.fc-more {
+  display: inline-block;
+  margin: 1px 3px;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+.fc a.fc-more:hover {
+  background: rgba(179, 138, 36, 0.1);
+  color: var(--color-gold-ring);
+}
+
+/* ── POPOVER (+további kattintásra) ──────────────────────────────────── */
+
+.fc .fc-popover {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.fc .fc-popover .fc-header {
+  padding: 8px 12px;
+  background: rgba(42, 0, 32, 0.6);
+  border-bottom: 1px solid var(--color-border-muted);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.fc .fc-popover .fc-header .fc-close {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  background: none;
+  text-indent: 0;
+  overflow: visible;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.fc .fc-popover .fc-header .fc-close::before {
+  content: "×";
+  position: absolute;
+  inset: 0;
+  font-size: 18px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.fc .fc-popover .fc-body {
+  padding: 8px;
+}
+
+/* ── IDŐSÁVOS NÉZET (hét / nap: agendaWeek, agendaDay) ───────────────── */
+
+.fc .fc-axis {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.fc .fc-time-grid .fc-slats td {
+  height: 40px;
+  border-color: var(--color-border-muted);
+}
+
+.fc .fc-time-grid .fc-slats .fc-minor td {
+  border-top-style: dotted;
+  border-top-color: rgba(138, 69, 21, 0.4);
+}
+
+.fc .fc-divider.ui-widget-header {
+  background: rgba(42, 0, 32, 0.5);
+  border-color: var(--color-border-muted);
+}
+
+/* a v3 fehér, 25%-os rétege kifakítja az idősávos eseményeket */
+.fc .fc-event .fc-bg {
+  display: none;
+}
+
+.fc .fc-time-grid-event {
+  padding: 2px 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.fc .fc-time-grid-event .fc-title {
+  font-size: 12px;
+}
+
+.fc .fc-now-indicator {
+  border-color: var(--color-gold);
+}
+
+/* ── LISTA NÉZET (listMonth) ─────────────────────────────────────────── */
+
+.fc .fc-list-view {
+  border-width: 1px;
+  border-style: solid;
+}
+
+.fc .fc-list-table td {
+  border-color: var(--color-border-muted);
+}
+
+.fc .fc-list-heading td,
+.fc .fc-list-heading .ui-widget-header {
+  padding: 10px 16px;
+  background: rgba(42, 0, 32, 0.6);
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.fc .fc-list-heading-alt {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.fc .fc-list-item {
+  cursor: pointer;
+}
+
+.fc .fc-list-item:hover td,
+.fc .fc-list-item.ui-state-hover td {
+  background: rgba(179, 138, 36, 0.08);
+}
+
+.fc .fc-list-item td {
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+}
+
+.fc .fc-list-item-time {
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.fc .fc-list-item-title {
+  color: var(--color-text);
+}
+
+.fc .fc-list-item-title a:hover {
+  color: var(--color-gold);
+}
+
+.fc .fc-event-dot {
+  background-color: var(--color-gold);
+}
+
+.fc .fc-list-empty {
+  padding: 40px 16px;
+  background: transparent;
+  font-family: var(--font-body);
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+/* ── RENDSZER-SZÍNEK className-mel (ha a color mező nincs kitöltve) ──── */
+
+.fc .fc-event.fc-event--magic { background-color: #1565C0; color: #fff; }
+.fc .fc-event.fc-event--pokemon { background-color: #E8A517; color: #1a1a1a; }
+.fc .fc-event.fc-event--yugioh { background-color: #7B1FA2; color: #fff; }
+.fc .fc-event.fc-event--wargame { background-color: #2E7D32; color: #fff; }
+.fc .fc-event.fc-event--boardgame { background-color: #D84315; color: #fff; }
+.fc .fc-event.fc-event--dnd { background-color: #C62828; color: #fff; }
+.fc .fc-event.fc-event--lorcana { background-color: #00838F; color: #fff; }
+
+/* ── MOBIL ───────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .fc .fc-toolbar.fc-header-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .fc .fc-toolbar > div {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .fc .fc-toolbar .fc-center { order: 0; }
+
+  .fc .fc-toolbar h2 {
+    font-size: var(--font-size-xl);
+    text-align: center;
+  }
+
+  .fc .fc-toolbar .ui-button {
+    min-height: 32px;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}

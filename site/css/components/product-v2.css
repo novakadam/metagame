@@ -396,12 +396,10 @@
   border: 1px solid var(--color-border-muted); color: var(--color-text);
   font-size: var(--font-size-sm); text-align: left;
 }
-.mg-pd2__stock-line:hover { border-color: var(--color-gold); }
-.mg-pd2__stock-sum { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.mg-pd2__stock-sum { display: flex; flex-wrap: wrap; gap: 2px 6px; }
+.mg-pd2--golive-f .mg-pd2__stock-line { padding: 9px 10px; font-size: 13px; letter-spacing: -0.005em; }
 .mg-pd2__stock-sep { color: var(--color-text-muted); }
-.mg-pd2__stock-chev { flex-shrink: 0; color: var(--color-gold); transition: transform var(--transition-fast); }
-.mg-pd2__stock-line:not(.collapsed) .mg-pd2__stock-chev { transform: rotate(180deg); }
-.mg-pd2--golive-f #pd2-stock .mg-product__stock { margin-top: 4px; }
+/* 12.10: a boltonkénti lenyíló kikerült, a sor mindent elmond */
 /* tény-címkék kisebbek, hogy egy sorba férjenek */
 .mg-pd2--golive-f .mg-pd2__facts { gap: 6px; }
 .mg-pd2--golive-f .mg-pd2__fact { font-size: 13px; padding: 4px 9px; gap: 5px; }

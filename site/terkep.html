@@ -151,7 +151,7 @@ footer{color:var(--text-muted);font-size:13px}
 
 <script>
 // A térkép tartalma. Ezt bővítjük, amikor új oldal, feladat, döntés vagy kérdés jön.
-const UPDATED = "2026.12.01.";
+const UPDATED = "2026.12.17.";
 
 const STATUS = [
   { t: "Sötét dizájn", d: "Átadva Lacinak a design-sotet-2026-09-24 branchen, 09.25-én bekerült a UAT-ágba. 10.07-től a UAT-on is él, a bejelentkezéssel és a kosár-drawerrel együtt. A 10.08-i átnézés javításait Laci beolvasztotta, azóta az új pénztáron dolgozik." },
@@ -161,38 +161,35 @@ const STATUS = [
   { t: "Profil", d: "A demóban kész. Laci most vezeti át a UAT-ra: a bal oldali almenü, a kedvencek panel és a rendeléseim lista a demó szerinti elrendezésben jön." },
   { t: "Menü", d: "A főmenü Shop és Klub. A Klub pontjai: Események, Klubhelyiség, Krónikák, Tudástár, Liga, Singles, Galéria. Mobilon minden szint tetején ott az Összes … sor, asztalon a szintek kattinthatók. A második szinten a Legnépszerűbb blokk helyett egy típus és egy téma oszlop jöhet." },
   { t: "Termékoldal", d: "Egy termékoldal lesz, nincs külön go-live változat. Középen a döntés és alatta a részletes leírás, a várható kiszállítás a Kosárba teszem alatt. Jobbra a Miért nálunk, fölötte később az Ehhez még jól jön (rendszerenként legfeljebb 4 szűrő-gomb), ami addig nem jelenik meg. A Kosárba gomb helyén még csiszolunk." },
-  { t: "Go-live", d: "A webshop januárban mehet. Laci becslése szerint kb. 80%-nál tartunk, 3-4 hét munka van hátra. A klub és az eseménynaptár go-live-járól december elején döntünk. Utána jöhet a képszerkesztő és az offline anyagok." },
+  { t: "Eseménynaptár", d: "A UAT-on a Wicket naptára fut (FullCalendar 3), a mi stílusunk a FullCalendar 5-re készült, ezért esett szét. 12.17-én elkészült a v3-as stílus, a UAT oldal másolatán kipróbálva. Laci beköti, és a javasolt beállításokkal ugyanaz lesz, mint a demó." },
+  { t: "Go-live", d: "A webshop januárban mehet. Laci becslése szerint kb. 80%-nál tartunk, 3-4 hét munka van hátra. Januárban a klub is megújul (Metagame 3: a raktár a Kádár utcába költözik, a klubrész 300 négyzetméter fölé nő, Wargame-eladótérrel). Az oldal és a klubnyitás összehangolása nyitott, egy tesztidőszakos soft launch-ot javaslok. A go-live-ra érdemes egy-két poszttal és hírlevéllel készülni." },
 ];
 
 // Ami az előző meeting óta készült. Meeting után ürítjük és újrakezdjük.
 const SINCE = [
-  { date: "12.01", text: "Szöveges oldal minta (ÁSZF): keskeny, kb. 70 karakteres hasáb, balra tartalomjegyzék, a garanciára közvetlenül lehet linkelni (#garancia)." },
-  { date: "12.01", text: "Kereső: a hosszú terméknév két sorba törik, csak ami ezen is túllóg, az kap … jelet a végén. Mobilon és asztalon is." },
-  { date: "12.01", text: "Termékoldal mobilon: Kosárba, kiszállítás, Ehhez még jól jön, Adatok, Miért nálunk, utána a leírás." },
-  { date: "12.01", text: "Termékoldal: a nagyított kép bezáró gombja nagy, kerek arany gomb lett. Három hasábnál a kedvenc szív nem esik külön sorba, a Kosárba feljebb változatban az ár nem törik két sorba." },
-  { date: "11.18", text: "404-es oldal: három dobókocka, mindegyiken négyes." },
-  { date: "11.18", text: "Pénztár: a kosár-foglalás visszaszámlálója kikerült, a telefonszám alatt egy mondat, hogy mire használjuk." },
-  { date: "11.18", text: "Termékoldal, Kosárba feljebb: az ár és a Kosárba egy sávban, a készlet egy sorban (kattintásra boltonként), kisebb tény-címkék, mobilon ragadós Kosárba-sáv." },
-  { date: "11.18", text: "Termékoldal: a végleges elrendezés (leírás középen, kiszállítás a Kosárba alatt, jobbra Miért nálunk), a helyfoglaló Ehhez még jól jön-nel." },
-  { date: "11.18", text: "Menü go-live változat: Típus és Téma oszlop a Legnépszerűbb helyén. Az eredeti menü elmentve a go-live utánra." },
-  { date: "11.18", text: "A 0 találatnál Kritikus kudarc! felirat, nagyítós ikonnal." },
-  { date: "11.18", text: "Termékoldal: a jobb oszlop teteje egy vonalban a breadcrumb vonalával." },
-  { date: "11.18", text: "Kosárba tétel visszajelzése a kosár ikonja alatt, a kosár száma felugrik. Minden Kosárba gombnál működik a demóban." },
-  { date: "11.18", text: "Pénztár: hibaüzenet a mező alatt és ÁSZF-pipa a Fizetés gomb fölött." },
-  { date: "11.18", text: "Üres lista és 0 találat üzenete a terméklistán és a keresőben." },
-  { date: "11.11", text: "Termékoldal go-live változat két verzióban, mindhárom példán. A Kosárba gomb az ár alatt, változatválasztó és Specifikáció nélkül. A-ban jobbra ajánló-karusszel Megnézem gombbal, B-ben a kiszállítás és a termékelőnyök." },
+  { date: "12.17", text: "Eseménynaptár: elkészült a stílus a UAT-on futó FullCalendar 3-hoz (event-calendar-fc3.css). Havi, heti és lista nézetben a demó szerint néz ki, a javasolt beállításokat a fájl eleje leírja." },
+  { date: "12.17", text: "Események képe: javaslat rendszerenkénti borítóra, ami a rendszer színéből és logójából áll össze, feltöltés nélkül. Kiemelt eseménynél saját kép." },
+  { date: "12.17", text: "Termékoldal, Kosárba feljebb: a készletnél kikerült a lenyíló, a sor egyben mondja el, mi hol kapható." },
 ];
 
 // Kanban. Ha a kártyákon változtatsz, emeld a BOARD_VERSION-t, így a böngészőkben tárolt sorrend is frissül.
-const BOARD_VERSION = "2026-12-01a";
+const BOARD_VERSION = "2026-12-17a";
 const COLUMNS = [
   { id: "backlog", title: "Backlog" },
-  { id: "sprint", title: "Heti sprint", sub: "11.18-tól a következő meetingig" },
+  { id: "sprint", title: "Heti sprint", sub: "12.10-től a következő meetingig" },
   { id: "feedback", title: "Visszajelzés alatt" },
   { id: "done", title: "Kész" },
 ];
 const TASKS = [
-  // heti sprint (a 11.27-i meeting elmaradt, a következő a jövő héten, időpont egyeztetés alatt)
+  // 12.10-i meeting
+  { id: "fc3-css", col: "feedback", title: "Eseménynaptár: stílus a FullCalendar 3-hoz", who: "Ádám, Laci", detail: "Kész (12.17): css/components/event-calendar-fc3.css, az event-calendar.css után kell betölteni. A fájl eleje leírja a javasolt naptár-beállítást (gombok sorrendje, Ma, Havi, Hét, Nap, Lista, rövid napnevek)." },
+  { id: "esemeny-kep", col: "feedback", title: "Események képe: rendszerenkénti borító", who: "Ádám, Andris", detail: "Javaslat kész (12.17, esemeny-kepek.html). Csak logó helyett a rendszer színéből és logójából összeálló borító, kiemelt eseménynél saját kép." },
+  { id: "orak", col: "sprint", title: "Hátralévő órák és mire használnánk", who: "Ádám, Andris", detail: "Mennyi óra van még a szerződésből, és a javítások mellett milyen dizájn-munka jöhet: go-live poszt és hírlevél, Facebook-fejléc, havi versenyposzt-keret." },
+  { id: "andris-marketing", col: "sprint", title: "Januári marketing- és dizájnfeladatok listája", who: "Andris", detail: "Hírlevél, Facebook-posztok, havi verseny-keret, a go-live és a Metagame 3 kommunikációja." },
+  { id: "andris-kepforras", col: "backlog", title: "Képforrások listája kiadónként", who: "Andris", detail: "Honnan jönnek a termékképek és adatok (kiadói portálok, nagyker, BoardGameGeek, belépéses vagy nyilvános). Valószínűleg az ünnepek után." },
+  { id: "andris-laci-kerdesek", col: "sprint", title: "Kérdések Lacinak: esemény képe, klubélet", who: "Andris", detail: "Lehet-e az eseménynek saját képmezője a rendszer logója helyett. Mit ért a klubélet dinamikus részén." },
+  { id: "ai-admin", col: "backlog", title: "AI-s adminautomatizálás", who: "Ádám, Laci", detail: "Termékleírás Metagame hangon, adatgyűjtés vonalkód alapján, jóváhagyó felület, API-n piszkozatként az adminba, készletfigyelés, posztok.", tag: "go-live után" },
+  // korábbi sprint
   { id: "pd-golive", col: "done", title: "Termékoldal: a végleges elrendezés", who: "Ádám", detail: "A 11.18-i meetingen eldőlt: egy oldal, a leírás középen, a kiszállítás a Kosárba alatt, jobbra Miért nálunk. Rövid leírás, címkék, Specifikáció és Szállítás/Garancia lenyíló nélkül." },
   { id: "pd-valtozat", col: "sprint", title: "Termékoldal: változatválasztó a go-live utánra", who: "Ádám", detail: "A régi termékoldal kisképes választójából indulunk (Laci szerint az volt a jobb, nem a mostani szöveges sáv): a kapcsolt termékek kis képe, alatta a neve (kiszerelés, nyelv, szín), kattintásra a másik termék oldala nyílik. Most csak a dizájn készül el, Laci a go-live után, külön branchen fejleszti." },
   { id: "sablonok", col: "sprint", title: "A demó-sablonok feltöltése Lacinak", who: "Ádám", detail: "A végleges termékoldallal (11.18), az Ehhez még jól jön nélkül." },
@@ -231,7 +228,7 @@ const TASKS = [
   { id: "profil", col: "done", title: "Profil részletes oldal", who: "Ádám", detail: "A profil menüpontjai külön aloldalakra visznek: rendelések listája és egy rendelés részletei, kedvencek, profiladatok, kreditegyenleg és -történet, értesítési beállítások. A mostani éles profil tartalmát kell az új dizájnra hozni." },
   { id: "zoom", col: "done", title: "Landing: keret és fény nagyításnál", who: "Ádám", detail: "110–125%-os nagyításnál a keret vonalai nem találkoznak, néhol látszik alatta a logó, a fény körbefutva a rejtett panelre megy. Az illesztések javíthatók, mindent valószínűleg nem lehet." },
   { id: "esemeny-cim", col: "done", title: "Esemény leírásában a cím fehér legyen", who: "Ádám", detail: "Az eseménynaptár esemény-oldalán." },
-  { id: "kepszerk", col: "sprint", title: "Képszerkesztő script, képméretezéssel", who: "Ádám", detail: "A következő nagyobb feladatom (11.18). A háttér-eltávolítás mellé a szükséges képméretek legyártása. A scriptet megosztom, a képeket Andrisék cserélik." },
+  { id: "kepszerk", col: "sprint", title: "Képszerkesztő script, képméretezéssel", who: "Ádám", detail: "A háttér levágása és a méretezés működik. Első lépés (12.10): a raktári gépen fut, egy mappát figyel, és ami oda bekerül, azt feldolgozza. Beállítás helyben, távolról vagy MD-fájlokkal. A szerveres és API-s irány a go-live után." },
   { id: "laci-drawer", col: "done", title: "Egy drawer asztalon és mobilon", who: "Laci", detail: "A Bootstrap drawerével, a kosár komponense közös a pénztárral." },
   { id: "laci-penztar", col: "done", title: "Pénztár finisálása", who: "Laci", detail: "Laci szerint ma estére kint lesz. Utána még egyszer átnézem, mobilon is." },
   { id: "laci-24", col: "done", title: "„További 24 betöltése”: maradjon a görgetési pozíció", who: "Laci", detail: "A terméklista végtelen görgetést kapott (10.27)." },
@@ -252,7 +249,7 @@ const TASKS = [
   { id: "angol", col: "backlog", title: "Az oldal angol fordítása", who: "Laci", detail: "", tag: "go-live után" },
   { id: "telefon-orszagkod", col: "sprint", title: "Pénztár: telefonszám országkóddal", who: "Ádám", detail: "A mező alatt mondat, hogy mire kell a szám (kint). Országkód: lenyíló vagy beírós mező + jellel, Andrisék döntik el; Andris inkább a beírósat." },
   // 11.18-i meeting
-  { id: "kosarba-feljebb", col: "sprint", title: "Termékoldal: Kosárba feljebb", who: "Ádám", detail: "Andris kérése: a Kosárba az ár alá, a készlet leválasztva az árról, a sárga gomb a bordó háttér előtt, az ár középen. Nem go-live feltétel. Első változat kint." },
+  { id: "kosarba-feljebb", col: "feedback", title: "Termékoldal: Kosárba feljebb", who: "Ádám", detail: "Andrisnak tetszett (12.10): az ár és a Kosárba fent, kisebb monitoron is belefér. A készlet lenyílója kikerült (12.17), egy sorban minden elfér. Kérdés, hogy ez legyen-e a végleges." },
   { id: "pd-cimkek", col: "done", title: "Termékoldal: címkék blokk ki", who: "Ádám", detail: "A termékeken nincsenek címkék (11.18)." },
   { id: "hotjar", col: "sprint", title: "Hotjar: ránézni az adatokra", who: "Ádám", detail: "Be van kötve, lehet használni." },
   { id: "level-1118", col: "sprint", title: "Levél: mit csinálnék a 11.18-i pontokból", who: "Ádám", detail: "" },
@@ -275,7 +272,7 @@ const TASKS = [
   { id: "ticker-tartalom", col: "backlog", title: "A hírsáv tartalma a Krónikákból", who: "Laci", detail: "Hírt vagy Krónikát ki lehet tűzni a sávba, a címe kattintható. Külön admin nem kell." },
   { id: "footer", col: "backlog", title: "Lábléc: rendeléskövetés és jogi linkek", who: "Laci", detail: "A Rendelés követése a Rendeléseimre visz. A süti, garancia és hasonló linkek az ÁSZF vagy az adatvédelem megfelelő bekezdésére ugranak." },
   { id: "mailchimp", col: "backlog", title: "Hírlevél-feliratkozás a landingen (Mailchimp)", who: "Laci", detail: "A Mailchimp beágyazható űrlapjával. A kétirányú szinkron később jöhet." },
-  { id: "esemenynaptar", col: "backlog", title: "Eseménynaptár lefejlesztése", who: "Laci", detail: "Nagyobb feladat, a pénztár után." },
+  { id: "esemenynaptar", col: "sprint", title: "Eseménynaptár: rendszer színe, szűrés, képek", who: "Laci", detail: "A rendszer kap egy színmezőt, az események kategóriái megszűnnek, a régi kategóriákat át kell vinni. A rendszer-szűrés ezután működhet." },
   { id: "kereso", col: "backlog", title: "Kereső", who: "Laci, Ádám", detail: "A következő nagyobb blokk, a részleteket még meg kell beszélni." },
   { id: "kredit-termek", col: "backlog", title: "Kredit a termékoldalon", who: "Ádám", detail: "Melyik termékért hány kredit jár. A háttér kész, de még nem használják." },
   { id: "profil-ertesitesek", col: "backlog", title: "Profil: értesítési beállítások", who: "Ádám, Laci", detail: "A rendelés állapotáról mindig megy értesítés. Az előrendelés és a készletértesítő e-mailje kikapcsolható lehet.", tag: "go-live után" },
@@ -299,7 +296,11 @@ const TASKS = [
 
 const QUESTIONS = [
   { topic: "Pénztár", q: "Telefonszám: országkód-lenyíló, vagy beírós mező, ami + jellel indul? És milyen formátumot vár a GLS?", who: "Andris, Laci" },
-  { topic: "Go-live", q: "A klub és az eseménynaptár is januárban megy élesbe, vagy csak a webshop? December elején visszatérünk rá.", who: "Andris, Csaba" },
+  { topic: "Go-live", q: "Az új oldal és a Metagame 3 klubnyitás együtt induljon, vagy külön? Javaslatom egy tesztidőszakos soft launch, és utána a kommunikáció.", who: "Andris, Csaba" },
+  { topic: "Termékoldal", q: "A Kosárba feljebb változat (ár és Kosárba fent, készlet egy sorban) legyen a végleges?", who: "Andris" },
+  { topic: "Események", q: "Lehet-e az eseménynek saját, nem kötelező képe? Ha üres, a rendszer borítója jönne (esemeny-kepek.html).", who: "Laci" },
+  { topic: "Klubhelyiség", q: "Mi legyen dinamikus? Javaslatom: csak a közelgő események, a galéria és a vélemények lehetnek statikusak.", who: "Laci, Andris" },
+  { topic: "Keret", q: "Meddig szól a szerződés, és mennyi óra van még hátra belőle?", who: "Andris, Ádám" },
   { topic: "Pénztár", q: "A darabszám kézzel is beírható legyen, vagy csak a plusz-mínusz gombokkal? A jegyzetben mindkettő szerepel.", who: "Laci, Andris" },
   { topic: "Breadcrumb", q: "Mobilon csak az előző szint látszik vissza-linkként. Így jó, vagy kell a teljes út rövidítve?", who: "Andris, Csaba" },
   { topic: "Termékkártya", q: "Minden termékkártyán ott a kedvenc szív. Maradjon, és mérjük, mennyien használják?", who: "Andris" },
@@ -331,7 +332,7 @@ const LINKS = [
     ["Termékoldal: TCG", "termek-tcg-golive-e-sotet.html", null, "előrendelés"],
     ["Termékoldal: kiegészítő", "termek-kiegeszito-golive-e-sotet.html", null],
     ["Szöveges oldal (ÁSZF minta)", "szoveges-oldal-sotet.html", null, "keskeny hasáb, tartalomjegyzék, horgony a garanciához: #garancia"],
-    ["Termékoldal, Kosárba feljebb: társas", "termek-tarsas-golive-f-sotet.html", null, "ár és Kosárba egy sávban, készlet egy sorban, mobilon ragadós Kosárba-sáv"],
+    ["Termékoldal, Kosárba feljebb: társas", "termek-tarsas-golive-f-sotet.html", null, "ár és Kosárba egy sávban, készlet egy sorban lenyíló nélkül, mobilon ragadós Kosárba-sáv"],
     ["Termékoldal, Kosárba feljebb: TCG", "termek-tcg-golive-f-sotet.html", null, "előrendelés"],
     ["Termékoldal, Kosárba feljebb: kiegészítő", "termek-kiegeszito-golive-f-sotet.html", null],
     ["Termékoldal – régi", "product-sotet.html", null, "kisképes változatválasztó, ebből indul a go-live utáni"],
@@ -344,6 +345,7 @@ const LINKS = [
   { group: "Közösség", items: [
     ["Eseménynaptár", "events-sotet.html", null],
     ["Esemény oldala", "event-detail-sotet.html", null],
+    ["Események képe: javaslat", "esemeny-kepek.html", null, "rendszerenkénti borító feltöltés nélkül, kiemelt eseménynél saját kép"],
     ["Klub", "klub-sotet.html", null],
     ["Klub bemutató", "klub-bemutato-sotet.html", null],
     ["Ligák", "liga-sotet.html", null],
@@ -367,6 +369,7 @@ const LINKS = [
     ["Gombok", "buttons-preview.html", null, "gomb- és badge-rendszer"],
     ["Kártyák", "cards-preview.html", null, "termék- és tartalomkártyák"],
     ["Mobil keret", "mobile-preview.html"],
+    ["Eseménynaptár stílusa FullCalendar 3-hoz", "css/components/event-calendar-fc3.css", null, "Lacinak: az event-calendar.css után; a fájl eleje leírja a beállításokat"],
   ]},
   { group: "Fejlesztés", items: [
     ["UAT (Laci tesztszervere)", "https://uat.metagames.hu/", null, "itt él a sötét dizájn"],
@@ -378,6 +381,10 @@ const LINKS = [
 ];
 
 const DECISIONS = [
+  { date: "12.10", text: "A rendszerek színt kapnak, az események ezt használják. A cikkeket kézzel kötjük rendszerhez." },
+  { date: "12.10", text: "Társasjátéknál nem lesz Ehhez még jól jön blokk, TCG-nél igen, szintekkel (egy az egyhez, Magic-méret több játékhoz)." },
+  { date: "12.10", text: "A képszerkesztő egyelőre a raktári gépen fut, mappafigyeléssel. A szerveres és API-s irány, és a többi AI-s ötlet a go-live utánra kerül." },
+  { date: "12.10", text: "A következő meeting provizórikusan a jövő hét szerdáján vagy csütörtökén, Andris ír róla." },
   { date: "11.25", text: "A 11.27-i meeting elmarad, a következő a jövő héten lesz, az időpontot még egyeztetjük." },
   { date: "11.18", text: "A következő meeting 11.27-én, pénteken 10-kor lesz." },
   { date: "11.18", text: "Egy termékoldal lesz, nincs külön go-live változat. A részletes leírás a középső hasábban, a várható kiszállítás és átvétel a Kosárba teszem alatt, jobbra a Miért nálunk. Nincs rövid leírás, címkék, Specifikáció és Szállítás/Garancia lenyíló." },

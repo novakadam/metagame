@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="css/components/buttons.css">
   <link rel="stylesheet" href="css/components/theme-bs.css?v=20261118i">
   <link rel="stylesheet" href="css/components/product-detail.css?v=20261110">
-  <link rel="stylesheet" href="css/components/product-v2.css?v=20261201a">
+  <link rel="stylesheet" href="css/components/product-v2.css?v=20261217b">
   <link rel="stylesheet" href="css/components/related-products.css">
   <link rel="stylesheet" href="css/components/drawer.css">
   <link rel="stylesheet" href="css/components/search-overlay.css?v=20261201a">
@@ -347,29 +347,10 @@
               <button class="mg-product__wishlist-btn" aria-label="Kedvencekhez"><svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 16.5S2 11.5 2 6.5A4 4 0 0 1 10 4.5a4 4 0 0 1 8 2c0 5-8 10-8 10z" stroke="currentColor" stroke-width="1.5"/></svg></button>
             </div>
               </div>
-              <!-- F: készlet egy sorban, kattintásra boltonként (BS collapse). BACKEND: ugyanaz az adat, mint eddig -->
-              <button type="button" class="mg-pd2__stock-line collapsed" data-bs-toggle="collapse" data-bs-target="#pd2-stock" aria-expanded="false" aria-controls="pd2-stock">
-                <span class="mg-pd2__stock-sum"><span>Online <span class="mg-product__stock-count mg-product__stock-count--ok">10+ db</span></span> <span class="mg-pd2__stock-sep">·</span> <span>Bolt <span class="mg-product__stock-count mg-product__stock-count--ok">3 db</span></span> <span class="mg-pd2__stock-sep">·</span> <span>Klub <span class="mg-product__stock-count mg-product__stock-count--ok">1 db</span></span></span><svg class="mg-pd2__stock-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div class="collapse" id="pd2-stock">
-                <div class="mg-product__stock">
-                <div class="mg-product__stock-item">
-                  <svg class="mg-product__stock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
-                  <span class="mg-product__stock-label">Online raktár</span>
-                  <span class="mg-product__stock-count mg-product__stock-count--ok">10+ db</span>
-                </div>
-                <div class="mg-product__stock-item">
-                  <svg class="mg-product__stock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a8 8 0 0 0-8 8c0 5.33 8 12 8 12s8-6.67 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
-                  <span class="mg-product__stock-label">Metagame Bolt</span>
-                  <span class="mg-product__stock-count mg-product__stock-count--ok">3 db</span>
-                </div>
-                <div class="mg-product__stock-item">
-                  <svg class="mg-product__stock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a8 8 0 0 0-8 8c0 5.33 8 12 8 12s8-6.67 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
-                  <span class="mg-product__stock-label">Metagame Klub</span>
-                  <span class="mg-product__stock-count mg-product__stock-count--ok">1 db</span>
-                </div>
+              <!-- F: készlet egy sorban, lenyíló nélkül (12.10). BACKEND: ugyanaz az adat, mint eddig -->
+              <div class="mg-pd2__stock-line">
+                <span class="mg-pd2__stock-sum"><span>Online <span class="mg-product__stock-count mg-product__stock-count--ok">10+ db</span></span> <span class="mg-pd2__stock-sep">·</span> <span>Bolt <span class="mg-product__stock-count mg-product__stock-count--ok">3 db</span></span> <span class="mg-pd2__stock-sep">·</span> <span>Klub <span class="mg-product__stock-count mg-product__stock-count--ok">1 db</span></span></span>
               </div>
-            </div>
             </div>
 
           </div>
